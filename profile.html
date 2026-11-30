@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — Coke Abuja</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#060606">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#060606;color:#fff;padding-bottom:120px}
+a{color:#fff;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(6,6,6,.92);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.top b{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px}
+.wrap{padding:16px;max-width:480px;margin:0 auto}
+.profile-card{background:#121212;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:22px;text-align:center;margin-top:14px}
+.avatar-wrap{position:relative;width:110px;height:110px;margin:0 auto}
+.avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#222;border:3px solid #E4000F;display:block}
+.avatar-letter{width:110px;height:110px;border-radius:50%;background:#E4000F;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800}
+.cam{position:absolute;bottom:2px;right:2px;width:32px;height:32px;background:#fff;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:2px solid #060606}
+#fileInput{display:none}
+.profile-card h2{font-family:'Instrument Serif',serif;font-style:italic;font-size:28px;margin-top:12px;font-weight:400}
+.profile-card p{font-size:12px;opacity:.6;margin-top:4px}
+.badge{display:inline-block;background:#25D366;color:#000;font-size:10px;font-weight:800;padding:5px 9px;border-radius:100px;margin-top:10px}
+.card{background:#121212;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:16px;margin-top:14px}
+.card h3{font-size:14px;margin-bottom:12px}
+label{font-size:11px;opacity:.6;display:block;margin:10px 0 6px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#0a0a0a;color:#fff;font-size:14px;outline:none}
+input:focus{border-color:#E4000F}
+.btn{width:100%;border:none;padding:14px;border-radius:100px;font-weight:800;font-size:14px;cursor:pointer;margin-top:14px}
+.btn-red{background:#E4000F;color:#fff}
+.btn-white{background:#fff;color:#000}
+.btn-grey{background:#222;color:#fff}
+.secure{font-size:11px;opacity:.6;text-align:center;line-height:1.6;margin-top:12px}
+.menu-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;cursor:pointer}
+.menu-row:last-child{border-bottom:none}
+.menu-row span{opacity:.6}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,10,.96);display:flex;justify-content:space-around;padding:12px 0 18px;border-top:1px solid rgba(255,255,255,.08)}
+.nav div{text-align:center;font-size:10px;opacity:.55;cursor:pointer}.nav div.active{opacity:1}.nav .ico{font-size:18px;display:block;margin-bottom:3px}
+</style></head>
+<body>
+<div class="top"><b>Coca-Cola</b><span style="font-size:11px;background:#E4000F;padding:6px 9px;border-radius:100px">PROFILE</span></div>
+
+<div class="wrap">
+<!-- PROFILE PICTURE + NAME THAT LOGGED IN -->
+<div class="profile-card">
+<div class="avatar-wrap">
+<div id="avatarLetter" class="avatar-letter">C</div>
+<img id="avatarImg" class="avatar" style="display:none">
+<label for="fileInput" class="cam">📷</label>
+<input type="file" id="fileInput" accept="image/*">
+</div>
+<h2 id="displayName">Guest</h2>
+<p id="displayPhone">No phone yet</p>
+<p id="displayEmail">No email yet</p>
+<span class="badge">● VERIFIED CUSTOMER</span>
+<p style="margin-top:10px;font-size:11px">Tap 📷 to change profile picture — e go save for your phone only.</p>
+</div>
+
+<!-- EDIT — SIMPLE -->
+<div class="card">
+<h3>Your Details</h3>
+<label>Full Name</label>
+<input id="inpName" placeholder="e.g. Jane Omuwa">
+<label>Phone</label>
+<input id="inpPhone" placeholder="e.g. 07083358402" type="tel">
+<label>Email</label>
+<input id="inpEmail" placeholder="e.g. jane@gmail.com" type="email">
+<label>Delivery Address</label>
+<input id="inpAddress" placeholder="e.g. Wuse 2, Abuja">
+<button class="btn btn-red" onclick="saveProfile()">Save Changes</button>
+<p class="secure">🔒 Secure — Your details dey only for your phone. We no send your picture or details go anywhere else. E go auto show for Checkout & Payment.</p>
+</div>
+
+<div class="card">
+<div class="menu-row" onclick="window.location.href='order.html'">My Orders <span>→</span></div>
+<div class="menu-row" onclick="window.location.href='shop.html'">Shop Again <span>→</span></div>
+<div class="menu-row" onclick="window.open('https://wa.me/2347083358402?text='+encodeURIComponent('Hello, I need help with my Coke order.'),'_blank')">Chat Seller on WhatsApp <span>→</span></div>
+<div class="menu-row" onclick="removePic()">Remove Profile Picture <span>🗑️</span></div>
+</div>
+
+<button class="btn btn-grey" onclick="logout()">Log Out</button>
+<p class="secure">Coke Abuja • Palmpay 7072369543 • Jane Omuwa<br>Delivery for Abuja only</p>
+</div>
+
+<div class="nav">
+<div onclick="window.location.href='home.html'"><span class="ico">⌂</span>Home</div>
+<div onclick="window.location.href='explore.html'"><span class="ico">◎</span>Explore</div>
+<div onclick="window.location.href='shop.html'"><span class="ico">▣</span>Shop</div>
+<div class="active"><span class="ico">○</span>Profile</div>
+</div>
+
+<script>
+// Get name that logged in — from checkout / customer / user
+function getUser(){
+  let a = JSON.parse(localStorage.getItem('cokeCheckout')||'{}');
+  let b = JSON.parse(localStorage.getItem('cokeCustomer')||'{}');
+  let c = JSON.parse(localStorage.getItem('cokeUser')||'{}');
+  // Priority: checkout > customer > user
+  return {
+    name: a.name || b.name || c.name || '',
+    phone: a.phone || b.phone || c.phone || '',
+    email: a.email || b.email || c.email || '',
+    address: a.address || (a.area ? a.area+' — '+a.address : '') || b.address || c.address || '',
+    pic: localStorage.getItem('cokeProfilePic') || c.pic || ''
+  };
+}
+let user = getUser();
+function render(){
+  user = getUser();
+  document.getElementById('displayName').textContent = user.name || 'Guest';
+  document.getElementById('displayPhone').textContent = user.phone || 'No phone yet';
+  document.getElementById('displayEmail').textContent = user.email || 'No email yet';
+  document.getElementById('inpName').value = user.name || '';
+  document.getElementById('inpPhone').value = user.phone || '';
+  document.getElementById('inpEmail').value = user.email || '';
+  document.getElementById('inpAddress').value = user.address || '';
+  // Avatar
+  if(user.pic){
+    document.getElementById('avatarImg').src = user.pic;
+    document.getElementById('avatarImg').style.display='block';
+    document.getElementById('avatarLetter').style.display='none';
+  } else {
+    document.getElementById('avatarImg').style.display='none';
+    document.getElementById('avatarLetter').style.display='flex';
+    document.getElementById('avatarLetter').textContent = (user.name||'C').charAt(0).toUpperCase();
+  }
+  // If no name, tell am to checkout/login
+  if(!user.name){
+    document.getElementById('displayName').textContent = 'Guest — Tap Save to set your name';
+  }
+}
+render();
+
+// Change profile picture — very nice, very simple
+document.getElementById('fileInput').addEventListener('change', function(e){
+  let f = e.target.files[0]; if(!f) return;
+  if(!f.type.startsWith('image/')){ alert('Abeg pick image only'); return; }
+  if(f.size > 2000000){ alert('Picture too big, pick smaller one (under 2MB)'); return; }
+  let reader = new FileReader();
+  reader.onload = function(ev){
+    let dataUrl = ev.target.result;
+    // Secure: save only for this phone, no upload
+    try{ localStorage.setItem('cokeProfilePic', dataUrl); }catch(err){ alert('Phone storage full, remove old picture first'); return; }
+    render();
+    alert('Profile picture updated ✅');
+  };
+  reader.readAsDataURL(f);
+});
+
+function removePic(){
+  if(!confirm('Remove profile picture?')) return;
+  localStorage.removeItem('cokeProfilePic');
+  render();
+}
+
+function saveProfile(){
+  let name = document.getElementById('inpName').value.trim();
+  let phone = document.getElementById('inpPhone').value.trim();
+  let email = document.getElementById('inpEmail').value.trim();
+  let address = document.getElementById('inpAddress').value.trim();
+  if(!name){ alert('Abeg put your name'); return; }
+  let newUser = {name, phone, email, address};
+  // Save everywhere — so Checkout, Payment, Order go see same name
+  localStorage.setItem('cokeUser', JSON.stringify(newUser));
+  localStorage.setItem('cokeCustomer', JSON.stringify(newUser));
+  // Update checkout too if e exist
+  let chk = JSON.parse(localStorage.getItem('cokeCheckout')||'{}');
+  localStorage.setItem('cokeCheckout', JSON.stringify({...chk, ...newUser}));
+  render();
+  alert('Saved ✅ — Your name go show for Checkout & Payment now.');
+}
+
+function logout(){
+  if(!confirm('Log out? Your name go comot for this phone, but your orders go still dey.')) return;
+  localStorage.removeItem('cokeUser');
+  localStorage.removeItem('cokeCustomer');
+  localStorage.removeItem('cokeCheckout');
+  localStorage.removeItem('cokeProfilePic');
+  render();
+  alert('Logged out. You fit login again by ordering.');
+}
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('service-worker.js'); }
+</script>
+</body></html>
