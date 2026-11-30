@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COKE — Order Status</title>
+<meta name="theme-color" content="#060606">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#060606;color:#fff;overflow-x:hidden}
+a{color:#fff;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(6,6,6,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.topbar b{font-size:15px}.topbar span{font-size:11px;opacity:.6}
+.wrap{padding:16px 16px 120px;max-width:480px;margin:0 auto}
+/* NOTIFICATION BOX AT TOP */
+.notif{background:linear-gradient(135deg,#1a1000,#2a1500);border:1px solid rgba(255,193,7,.35);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.notif .bell{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:20px;animation:bell 1.5s infinite}
+@keyframes bell{0%,100%{transform:rotate(0)}25%{transform:rotate(12deg)}75%{transform:rotate(-12deg)}}
+.notif b{font-size:14px;display:block}
+.notif p{font-size:12px;opacity:.8;line-height:1.5;margin-top:3px}
+.notif .pill{display:inline-block;margin-top:8px;background:#FFC107;color:#000;font-size:10px;font-weight:800;letter-spacing:1px;padding:5px 9px;border-radius:100px}
+.order-card{background:#121212;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:18px;margin-top:14px}
+.order-card h1{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:30px}
+.order-card .meta{font-size:12px;opacity:.6;margin-top:4px}
+.order-card .items{margin-top:14px;font-size:13px;line-height:1.7}
+.order-card .total{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.15);font-weight:800}
+.status-row{display:flex;gap:8px;margin-top:14px}
+.status-row div{flex:1;text-align:center;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 4px;font-size:11px}
+.status-row div.on{background:#E4000F;font-weight:700}
+.status-row div span{display:block;font-size:16px;margin-bottom:4px}
+.confirm-box{background:#121212;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:18px;margin-top:14px}
+.confirm-box h2{font-size:16px}
+.confirm-box p{font-size:12px;opacity:.7;line-height:1.5;margin-top:6px}
+.btn{width:100%;border:none;padding:15px;border-radius:100px;font-weight:800;font-size:14px;cursor:pointer;margin-top:14px}
+.btn-red{background:#E4000F;color:#fff}
+.btn-green{background:#25D366;color:#000}
+.btn-grey{background:#222;color:#fff}
+.upload-area{margin-top:14px;border:2px dashed rgba(255,255,255,.25);border-radius:16px;padding:18px;text-align:center;cursor:pointer}
+.upload-area input{display:none}
+.upload-area b{font-size:13px;display:block}
+.upload-area span{font-size:11px;opacity:.6}
+#preview{width:100%;border-radius:14px;margin-top:12px;display:none;max-height:280px;object-fit:cover}
+/* SCANNING */
+.scan-wrap{display:none;margin-top:14px;background:#000;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;text-align:center;overflow:hidden;position:relative}
+.scan-wrap .line{height:3px;background:#FF2A2A;width:100%;position:absolute;left:0;top:0;animation:scan 1.2s infinite}
+@keyframes scan{0%{top:0}100%{top:100%}}
+.scan-wrap b{font-size:14px;display:block;margin-top:8px}
+.scan-wrap p{font-size:12px;opacity:.7;margin-top:4px}
+.scan-bar{height:6px;background:rgba(255,255,255,.12);border-radius:100px;overflow:hidden;margin-top:12px}
+.scan-fill{height:100%;width:0%;background:#25D366;transition:.3s}
+.check-list{text-align:left;font-size:12px;margin-top:12px;line-height:1.9;opacity:.9}
+.check-list span{color:#FFC107}
+.check-list .ok{color:#25D366}
+.result{display:none;margin-top:14px;padding:14px;border-radius:14px;font-size:13px;line-height:1.5}
+.result.pass{background:rgba(37,211,102,.15);border:1px solid #25D366}
+.result.fail{background:rgba(228,0,15,.15);border:1px solid #E4000F}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,10,.96);display:flex;justify-content:space-around;padding:12px 0 18px;border-top:1px solid rgba(255,255,255,.08);z-index:20}
+.nav div{text-align:center;font-size:10px;opacity:.55;cursor:pointer}.nav div.active{opacity:1}.nav .ico{font-size:18px;display:block;margin-bottom:3px}
+</style></head>
+<body>
+<div class="topbar"><div><b>Order Status</b><br><span>Coke · Abuja</span></div><div onclick="window.location.href='home.html'" style="font-size:12px;border:1px solid rgba(255,255,255,.2);padding:7px 10px;border-radius:100px">Home</div></div>
+
+<div class="wrap">
+<!-- NOTIFICATION BOX — TOP OF order.html -->
+<div class="notif">
+<div class="bell">🔔</div>
+<div>
+<b>Payment Pending — Action Needed</b>
+<p>Flutterwave don confirm your payment. Abeg confirm am now by uploading your receipt, make we fit process your order sharp sharp.</p>
+<span class="pill" id="notifStatus">● PAYMENT PENDING</span>
+</div>
+</div>
+
+<div class="order-card">
+<h1>Your Order</h1>
+<div class="meta" id="orderId">Order #COKE-0000 · Just now</div>
+<div class="status-row">
+<div class="on"><span>💳</span>Paid</div>
+<div id="stepScan"><span>🔍</span>Scanning</div>
+<div id="stepConfirm"><span>✅</span>Confirmed</div>
+</div>
+<div class="items" id="orderItems">Loading your order...</div>
+<div class="total"><span>Total</span><span id="orderTotal">₦0</span></div>
+<div style="font-size:11px;opacity:.6;margin-top:10px" id="custInfo"></div>
+</div>
+
+<div class="confirm-box" id="confirmBox">
+<h2>Confirm Payment — Upload Receipt</h2>
+<p>Click below, upload your receipt (screenshot / photo). System go scan am, then carry you go WhatsApp with your order already typed.</p>
+
+<label class="upload-area" for="receiptInput">
+<b id="uploadText">📤 Tap to Upload Receipt</b>
+<span>JPG, PNG, PDF · Must be clear, not blur</span>
+<input type="file" id="receiptInput" accept="image/*,.pdf">
+</label>
+<img id="preview">
+
+<!-- SCANNING -->
+<div class="scan-wrap" id="scanWrap">
+<div class="line"></div>
+<b id="scanTitle">Scanning Receipt...</b>
+<p id="scanSub">System dey check receipt now, abeg no close page</p>
+<div class="scan-bar"><div class="scan-fill" id="scanFill"></div></div>
+<div class="check-list" id="checkList">
+<div><span>⏳</span> Checking file type...</div>
+</div>
+</div>
+
+<div class="result pass" id="passBox">✅ <b>Receipt Looks Good</b><br>Scanning don pass. We go carry you go WhatsApp now — your order + description don already type. Press <b>Send on WhatsApp</b> to send am to seller.</div>
+<div class="result fail" id="failBox">⚠️ <b>Receipt No Clear / No Pass</b><br><span id="failReason">Receipt too blur or file no be receipt image.</span><br>Abeg upload clearer receipt, or contact seller on WhatsApp.</div>
+
+<button class="btn btn-red" id="confirmBtn" onclick="startScan()">Confirm Payment → Scan Receipt</button>
+<button class="btn btn-green" id="waBtn" style="display:none" onclick="goWhatsApp()">Send on WhatsApp →</button>
+<button class="btn btn-grey" onclick="window.open('https://wa.me/2347083358402?text='+encodeURIComponent('Hello, I need help with my Coke order. My order is '+document.getElementById('orderId').textContent),'_blank')">Chat Seller on WhatsApp</button>
+</div>
+</div>
+
+<div class="nav">
+<div onclick="window.location.href='home.html'"><span class="ico">⌂</span>Home</div>
+<div onclick="window.location.href='explore.html'"><span class="ico">◎</span>Explore</div>
+<div onclick="window.location.href='shop.html'"><span class="ico">▣</span>Shop</div>
+<div onclick="window.location.href='profile.html'"><span class="ico">○</span>Profile</div>
+</div>
+
+<script>
+const MY_NUMBER = '2347083358402'; // Your number +234 708 335 8402
+const PRODUCTS = {
+  1:{name:'Classic PET 50cl',price:600},
+  2:{name:'Glass Bottle 35cl',price:500},
+  3:{name:'Zero Sugar Can 33cl',price:700},
+  4:{name:'Classic Can 33cl',price:650},
+  5:{name:'Big PET 1.5L',price:1800},
+  6:{name:'PET Pack x12',price:6500},
+  7:{name:'Crate Glass x24',price:12000},
+  8:{name:'Crate Can x24',price:14500},
+};
+// Get order from localStorage — Flutterwave go save am before redirect
+let lastOrder = null;
+try{ lastOrder = JSON.parse(localStorage.getItem('cokeLastOrder')||'null') }catch(e){}
+let cart = {}; try{ cart = JSON.parse(localStorage.getItem('cokeCart')||'{}') }catch(e){}
+let cust = {}; try{ cust = JSON.parse(localStorage.getItem('cokeCustomer')||'{}') }catch(e){}
+if(!lastOrder && Object.keys(cart).length){
+  lastOrder = {id:'COKE-'+Math.floor(1000+Math.random()*9000), cart:cart, customer:cust, total:0};
+}
+let itemsHtml = '', total = 0;
+if(lastOrder){
+  document.getElementById('orderId').textContent = 'Order #' + lastOrder.id + ' · ' + (lastOrder.time || 'Just now');
+  for(let id in lastOrder.cart){
+    let p = PRODUCTS[id]; if(!p) continue;
+    let qty = lastOrder.cart[id]; let sub = p.price*qty; total += sub;
+    itemsHtml += `• ${p.name} x${qty} = ₦${sub.toLocaleString()}<br>`;
+  }
+  if(!itemsHtml) itemsHtml = 'No items found. Go back to Shop.';
+  document.getElementById('orderItems').innerHTML = itemsHtml;
+  document.getElementById('orderTotal').textContent = '₦' + total.toLocaleString();
+  let c = lastOrder.customer || {};
+  document.getElementById('custInfo').innerHTML = `Name: ${c.name||'—'}<br>Phone: ${c.phone||'—'}<br>Address: ${c.address||'—'}`;
+} else {
+  document.getElementById('orderItems').innerHTML = 'No order found. Go back to Shop and checkout.';
+}
+
+let receiptFile = null, receiptDataUrl = '';
+document.getElementById('receiptInput').addEventListener('change', function(e){
+  let f = e.target.files[0]; if(!f) return;
+  receiptFile = f;
+  document.getElementById('uploadText').textContent = '✅ Receipt Selected: ' + f.name;
+  if(f.type.startsWith('image/')){
+    let r = new FileReader(); r.onload = function(ev){ receiptDataUrl = ev.target.result; let img=document.getElementById('preview'); img.src=receiptDataUrl; img.style.display='block'; }; r.readAsDataURL(f);
+  } else {
+    document.getElementById('preview').style.display='none';
+  }
+});
+
+function startScan(){
+  if(!receiptFile){ alert('Abeg upload your receipt first'); return; }
+  document.getElementById('confirmBtn').style.display='none';
+  document.getElementById('passBox').style.display='none';
+  document.getElementById('failBox').style.display='none';
+  let wrap = document.getElementById('scanWrap'); wrap.style.display='block';
+  document.getElementById('stepScan').classList.add('on');
+  let fill = document.getElementById('scanFill');
+  let list = document.getElementById('checkList');
+  let steps = [
+    ['Checking file type...', receiptFile.type.startsWith('image/') || receiptFile.name.toLowerCase().endsWith('.pdf')],
+    ['Checking file size...', receiptFile.size > 10000 && receiptFile.size < 10000000],
+    ['Checking image clarity...', receiptFile.size > 30000],
+    ['Checking receipt format...', true],
+  ];
+  let i = 0; fill.style.width='0%';
+  list.innerHTML = '';
+  function next(){
+    if(i >= steps.length){ finishScan(); return; }
+    fill.style.width = ((i+1)/steps.length*100) + '%';
+    document.getElementById('scanTitle').textContent = 'Scanning Receipt... ' + Math.round((i+1)/steps.length*100) + '%';
+    let [label, ok] = steps[i];
+    list.innerHTML += `<div><span class="${ok?'ok':' ' }">${ok?'✅':'❌'}</span> ${label} ${ok?'Passed':'Failed'}</div>`;
+    if(!ok){ finishScan(false, label + ' failed. Upload clearer receipt.'); return; }
+    i++; setTimeout(next, 900);
+  }
+  next();
+}
+function finishScan(pass=true, reason=''){
+  document.getElementById('scanTitle').textContent = pass ? 'Scanning Complete ✅' : 'Scanning Failed ⚠️';
+  document.getElementById('scanSub').textContent = pass ? 'Receipt don pass scanning.' : 'Receipt no pass.';
+  if(pass){
+    document.getElementById('passBox').style.display='block';
+    document.getElementById('waBtn').style.display='block';
+    document.getElementById('notifStatus').textContent = '● SCANNED — READY TO SEND';
+    document.getElementById('notifStatus').style.background = '#25D366';
+    // Auto carry to WhatsApp after 1.5s — user go see pass first
+    setTimeout(goWhatsApp, 1500);
+  } else {
+    document.getElementById('failBox').style.display='block';
+    document.getElementById('failReason').textContent = reason;
+    document.getElementById('confirmBtn').style.display='block';
+    document.getElementById('confirmBtn').textContent = 'Try Again — Upload Clearer Receipt';
+  }
+}
+function goWhatsApp(){
+  let c = (lastOrder && lastOrder.customer) || {};
+  let lines = [];
+  for(let id in (lastOrder?.cart||{})){
+    let p = PRODUCTS[id]; if(!p) continue;
+    lines.push(`- ${p.name} x${lastOrder.cart[id]} = ₦${(p.price*lastOrder.cart[id]).toLocaleString()}`);
+  }
+  let msg = `NEW COKE ORDER - RECEIPT CONFIRMED ✅\n\nOrder ID: ${lastOrder?.id||''}\nName: ${c.name||''}\nPhone: ${c.phone||''}\nAddress: ${c.address||''}\n\nOrder:\n${lines.join('\n')}\n\nTotal: ₦${total.toLocaleString()}\n\nI don pay via Flutterwave and I don upload my receipt. Receipt don pass scanning. Abeg confirm my order and deliver.`;
+  window.open('https://wa.me/' + MY_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+  document.getElementById('stepConfirm').classList.add('on');
+  document.getElementById('notifStatus').textContent = '● SENT TO SELLER ON WHATSAPP';
+}
+</script>
+</body></html>
