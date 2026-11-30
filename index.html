@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coca-Cola — Abuja</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#fff}
+.phone{max-width:420px;margin:0 auto;min-height:100vh;background:#0a0a0a;position:relative;overflow:hidden}
+.screen{display:none;padding-bottom:110px}.screen.active{display:block}
+a{color:#fff;text-decoration:none}
+button{cursor:pointer}
+.inp{width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#fff;font-size:14px;outline:none;margin-bottom:10px}.inp::placeholder{color:#888}.inp:focus{border-color:#E4002B}
+.inp.error{border-color:#FF3B30!important;background:rgba(255,59,48,.08)}
+.btn-red{width:100%;background:linear-gradient(90deg,#E4002B,#FF3B30);color:#fff;border:none;padding:14px;border-radius:100px;font-weight:800;font-size:14px}
+.btn-white{background:#fff;color:#111;border:none;padding:13px 18px;border-radius:100px;font-weight:800;font-size:13px}
+.chip{padding:9px 16px;border-radius:100px;background:#1c1c1c;color:#ccc;font-size:12px;border:1px solid #2a2a2a;white-space:nowrap}
+.chip.on{background:#fff;color:#111}
+.prod{background:#171717;border-radius:22px;padding:12px;border:1px solid #262626}
+.prod img{width:100%;height:140px;object-fit:cover;border-radius:16px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:rgba(10,10,10,.97);display:flex;justify-content:space-around;padding:12px 0 18px;border-top:1px solid #222;z-index:50}
+.nav button{border:none;background:none;color:#888;font-size:11px;line-height:1.4}.nav button.on{color:#fff;font-weight:800}.nav button span{font-size:20px;display:block}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .3s}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);background:#fff;color:#111;padding:12px 18px;border-radius:100px;font-weight:700;font-size:13px;z-index:200;transition:.5s;max-width:90%;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style></head>
+<body><div class="phone">
+<div id="toast" class="toast">Welcome</div>
+
+<!-- ========== 1. LOGIN ========== -->
+<div id="scr-login" class="screen active" style="padding-bottom:0">
+<div style="position:relative;height:100vh;overflow:hidden">
+<video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;opacity:.85" src="coke-intro.mp4" poster="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800&q=80"></video>
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.05) 50%,rgba(0,0,0,.4))"></div>
+<div style="position:absolute;top:0;left:0;right:0;padding:20px 18px;display:flex;justify-content:space-between;z-index:3"><span style="background:rgba(255,255,255,.18);padding:7px 12px;border-radius:100px;font-size:11px">Abuja • 20 min</span><span style="background:#E4002B;padding:7px 12px;border-radius:100px;font-size:11px;font-weight:800">TRENDING</span></div>
+<div style="position:absolute;top:72px;left:0;right:0;text-align:center;z-index:2"><p style="letter-spacing:6px;font-size:10px;opacity:.9">REAL MOMENTS • EST. 1886</p><h1 style="font-family:'Playfair Display',serif;font-style:italic;font-size:50px;line-height:.9;margin-top:8px">Coca-Cola</h1><h2 style="font-size:28px;font-weight:900;line-height:.95;margin-top:10px">TASTE THE<br>FEELING</h2><p style="font-size:12px;opacity:.85;margin-top:8px">Ice cold. Delivered to your door.</p></div>
+<div style="position:absolute;left:18px;right:18px;bottom:18px;background:rgba(16,16,16,.92);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:22px 20px 18px;z-index:3">
+<h3 style="font-size:20px;font-weight:800">Welcome Back</h3><p style="font-size:12.5px;color:#999;margin:4px 0 14px">Sign in to continue</p>
+<div style="display:flex;background:rgba(255,255,255,.08);padding:4px;border-radius:100px;margin-bottom:14px"><button id="tabLogin" style="flex:1;border:none;padding:10px;border-radius:100px;font-weight:700;background:#fff;color:#111" onclick="switchTab('login')">Login</button><button id="tabSignup" style="flex:1;border:none;padding:10px;border-radius:100px;font-weight:700;background:transparent;color:#aaa" onclick="switchTab('signup')">Sign Up</button></div>
+<div id="formLogin">
+<input id="loginName" class="inp" placeholder="Your name • e.g. Chiamaka">
+<div style="position:relative"><span style="position:absolute;left:14px;top:12px;font-size:13px">🇳🇬 +234</span><input id="loginPhone" class="inp" placeholder="803 123 4567" style="padding-left:78px" inputmode="numeric"></div>
+<input id="loginPass" type="password" class="inp" placeholder="Password">
+<button class="btn-red" onclick="doLogin()">Login →</button>
+<p style="text-align:center;font-size:11px;color:#888;margin-top:10px">No account? Tap <b style="color:#fff" onclick="switchTab('signup')">Sign Up</b></p>
+</div>
+<div id="formSignup" style="display:none">
+<input id="signName" class="inp" placeholder="Full name">
+<div style="position:relative"><span style="position:absolute;left:14px;top:12px;font-size:13px">🇳🇬 +234</span><input id="signPhone" class="inp" placeholder="803 123 4567" style="padding-left:78px" inputmode="numeric"></div>
+<input id="signEmail" class="inp" placeholder="Email (optional)" type="email">
+<input id="signPass" type="password" class="inp" placeholder="Create password (min 4)">
+<button class="btn-red" onclick="doSignup()">Create Account →</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ========== 2. HOME ========== -->
+<div id="scr-home" class="screen">
+<div style="padding:16px;display:flex;justify-content:space-between;align-items:center">
+<div onclick="show('profile')"><b style="font-size:17px" id="helloName">Welcome</b><br><small style="color:#999" id="helloSub">Tap to view profile →</small></div>
+<div style="display:flex;gap:8px;align-items:center"><button onclick="show('checkout')" style="background:#1c1c1c;color:#fff;border:1px solid #333;padding:8px 12px;border-radius:100px;font-size:12px">Cart • <span class="cartCount">0</span></button><div id="avatar" onclick="show('profile')" style="width:40px;height:40px;background:linear-gradient(135deg,#E4002B,#FF6B35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">G</div></div>
+</div>
+<div style="border-radius:26px;overflow:hidden;position:relative;height:420px;margin:14px 16px"><img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=800&q=80" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9),transparent 55%);padding:18px;display:flex;flex-direction:column;justify-content:flex-end"><small style="letter-spacing:2px;opacity:.8">COKE • ABUJA • RIGHT NOW</small><h1 style="font-family:'Playfair Display',serif;font-style:italic;font-size:42px;line-height:.95;margin:10px 0">Abuja Hot? <span style="color:#FF3B30">Coke<br>Cold.</span></h1><p style="font-size:13px;opacity:.85">Hot sun. Traffic. Wahala. One cold Coke settles everything.</p><div style="display:flex;gap:8px;margin-top:14px"><button class="btn-red" style="width:auto;padding:13px 20px" onclick="show('shop')">Order Cold Coke</button><button class="btn-white" onclick="show('explore')">Stories</button></div></div></div>
+<div style="padding:0 16px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:20px">Shop <small style="font-size:11px;opacity:.5">NAIRA • ABUJA</small></h3><button onclick="show('shop')" style="background:none;border:none;color:#fff;font-weight:700">View all →</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px" id="homeGrid"></div>
+<button class="btn-red" style="margin-top:16px" onclick="show('shop')">Shop All Coke →</button></div>
+</div>
+
+<!-- ========== 3. EXPLORE ========== -->
+<div id="scr-explore" class="screen">
+<div style="padding:16px"><h2 style="font-size:26px">Explore</h2><p style="font-size:12px;opacity:.55">Moments for Abuja</p></div>
+<div id="exploreList"></div>
+</div>
+
+<!-- ========== 4. SHOP ========== -->
+<div id="scr-shop" class="screen">
+<div style="padding:16px"><h2 style="font-size:26px">Shop — Abuja</h2><p style="font-size:12px;opacity:.55">Ice cold, delivered in ~20 mins</p></div>
+<div style="display:flex;gap:8px;overflow:auto;padding:0 16px"><button class="chip on" onclick="setFilter('All',this)">All</button><button class="chip" onclick="setFilter('Glass',this)">Glass</button><button class="chip" onclick="setFilter('Can',this)">Cans</button><button class="chip" onclick="setFilter('PET',this)">PET</button><button class="chip" onclick="setFilter('Crate',this)">Crates</button></div>
+<div id="shopGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px"></div>
+<button class="btn-red" style="margin:0 16px;width:calc(100% - 32px)" onclick="show('checkout')">Go to Checkout → Cart • <span class="cartCount">0</span></button>
+</div>
+
+<!-- ========== 5. PROFILE ========== -->
+<div id="scr-profile" class="screen">
+<div style="padding:20px 16px;text-align:center"><div id="pAvatar" style="width:80px;height:80px;background:linear-gradient(135deg,#E4002B,#FF6B35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:32px;margin:0 auto">?</div><h2 id="pName" style="margin-top:12px">...</h2><p id="pPhone" style="color:#999;font-size:13px">...</p><div style="display:inline-block;background:#E4002B;padding:6px 12px;border-radius:100px;font-size:11px;font-weight:800;margin-top:10px">ABUJA • FIZZ 120 PTS</div></div>
+<div style="background:#171717;border-radius:16px;padding:14px 16px;margin:8px 16px;display:flex;justify-content:space-between" onclick="show('shop')"><div><b>Your Bag</b><br><small class="bagCount" style="color:#999">0 items</small></div><span>→</span></div>
+<div style="background:#171717;border-radius:16px;padding:14px 16px;margin:8px 16px;display:flex;justify-content:space-between"><div><b>Delivery</b><br><small style="color:#999">From Coke Depot — Wuse 2, Abuja</small></div><span>🏪</span></div>
+<button onclick="logout()" style="width:calc(100% - 32px);margin:16px;background:#fff;color:#111;border:none;padding:14px;border-radius:100px;font-weight:800">Logout</button>
+</div>
+
+<!-- ========== 6. CHECKOUT ========== -->
+<div id="scr-checkout" class="screen">
+<div style="padding:16px"><h2 style="font-size:26px">Checkout</h2><p style="font-size:12px;opacity:.55">Abuja delivery</p>
+<div style="background:#111;border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:16px;margin-top:14px"><h3>Your Order</h3><div id="orderItems"></div><div id="summaryBox" style="font-size:13px;margin-top:12px"></div></div>
+<div style="background:#111;border:1px solid rgba(228,0,43,.35);border-radius:22px;padding:16px;margin-top:14px"><h3>🛵 Rider dey come from</h3><p style="font-size:13px;margin-top:8px"><b>Coke Depot — Wuse 2, Abuja</b><br><span id="depotInfo" style="font-size:12px;opacity:.6">Select Area to see distance</span> • <b id="depotDist">— km</b></p></div>
+<div style="background:#111;border-radius:22px;padding:16px;margin-top:14px"><h3>Your Details</h3><label style="font-size:12px;opacity:.6;display:block;margin:12px 0 6px">Full Name</label><input id="custName" class="inp" placeholder="Ada Obi"><label style="font-size:12px;opacity:.6;display:block;margin:8px 0 6px">Phone</label><input id="custPhone" class="inp" placeholder="0803 123 4567" inputmode="numeric"><label style="font-size:12px;opacity:.6;display:block;margin:8px 0 6px">Email</label><input id="custEmail" class="inp" placeholder="you@gmail.com" type="email"></div>
+<div style="background:#111;border-radius:22px;padding:16px;margin-top:14px"><h3>Delivery — Abuja</h3><label style="font-size:12px;opacity:.6;display:block;margin:12px 0 6px">Area</label><select id="custArea" class="inp" onchange="updateDepot()"><option value="">Choose your area</option><option>Wuse 2</option><option>Wuse</option><option>Maitama</option><option>Asokoro</option><option>Garki</option><option>Central Area</option><option>Jabi</option><option>Utako</option><option>Gwarinpa</option><option>Kubwa</option><option>Lugbe</option><option>Apo</option><option>Durumi</option><option>Karu</option><option>Nyanya</option><option>Life Camp</option><option>Jahi</option><option>Katampe</option></select><label style="font-size:12px;opacity:.6;display:block;margin:8px 0 6px">Full Address</label><textarea id="custAddress" class="inp" rows="2" placeholder="No 12, Aminu Kano Crescent, Wuse 2"></textarea><button class="btn-white" style="width:100%" onclick="useGPS()" id="gpsBtn">📍 Use My Current Location</button><p id="gpsText" style="font-size:11px;opacity:.6;text-align:center;margin-top:8px"></p></div>
+<button class="btn-red" style="margin-top:16px" onclick="goToPayment()">Continue to Payment → <span id="payTotal"></span></button>
+</div></div>
+
+<!-- ========== 7. PAYMENT / TRACKING ========== -->
+<div id="scr-payment" class="screen">
+<div style="padding:16px"><h2 style="font-size:26px">Payment</h2><p style="font-size:12px;opacity:.55" id="custLine"></p>
+<div style="background:#111;border-radius:22px;padding:16px;margin-top:14px"><h3>Deliver To</h3><p id="addrLine" style="font-size:13px;margin-top:6px"></p><div style="display:flex;justify-content:space-between;margin-top:12px"><span>Total</span><b id="totalEl"></b></div></div>
+<div style="background:#111;border-radius:22px;padding:16px;margin-top:14px"><h3>Choose Payment</h3>
+<div id="optCard" onclick="setPay('card')" style="border:2px solid #E4002B;background:#2a0a0a;border-radius:16px;padding:14px;margin:10px 0"><b>💳 Card / Transfer / USSD</b><br><small style="opacity:.6">Flutterwave Secure</small></div>
+<div id="optCash" onclick="setPay('cash')" style="border:2px solid rgba(255,255,255,.12);border-radius:16px;padding:14px"><b>💵 Pay on Delivery</b><br><small style="opacity:.6">Pay rider cash</small></div>
+</div>
+<button class="btn-red" id="payBtn" onclick="payNow()">Pay →</button>
+<div id="trackBox" style="display:none;background:#111;border-radius:22px;padding:16px;margin-top:14px;text-align:center"><div style="font-size:44px">✅</div><h3>Order Confirmed!</h3><p style="font-size:12px;opacity:.6" id="orderIdLabel"></p><p style="margin-top:10px">⏱ Arriving in <b style="color:#FF6B00">~18 mins</b> from Wuse 2 depot</p><p style="font-size:12px;opacity:.6;margin-top:8px">✓ Confirmed → 🧊 Packing → 🛵 Rider on way → 🏠 Delivered</p><button class="btn-white" style="width:100%;margin-top:12px" onclick="show('home')">Back to Home</button></div>
+</div></div>
+
+<!-- BOTTOM NAV - ONE NAV FOR ALL -->
+<div class="nav" id="mainNav" style="display:none">
+<button data-nav="home" onclick="show('home')"><span>🏠</span>Home</button>
+<button data-nav="explore" onclick="show('explore')"><span>🧭</span>Explore</button>
+<button data-nav="shop" onclick="show('shop')"><span>🛍️</span>Shop</button>
+<button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
+</div>
+</div>
+
+<script>
+let sess=null, cart={}, filter='All', payMethod='card', userLat=null, userLng=null;
+const PRODUCTS=[
+{id:1,name:'Classic PET',cat:'PET',size:'50cl',price:600,img:'https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=600&q=80'},
+{id:2,name:'Glass Bottle',cat:'Glass',size:'35cl',price:500,img:'https://images.unsplash.com/photo-1554866585-cd94860890b7?w=600&q=80'},
+{id:3,name:'Zero Sugar Can',cat:'Can',size:'33cl',price:700,img:'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600&q=80'},
+{id:4,name:'Classic Can',cat:'Can',size:'33cl',price:650,img:'https://images.unsplash.com/photo-1553787499-6f9133860278?w=600&q=80'},
+{id:5,name:'Big PET — Family',cat:'PET',size:'1.5L',price:1800,img:'https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=600&q=80'},
+{id:6,name:'PET Pack x12',cat:'PET',size:'12 x 50cl',price:6500,img:'https://images.unsplash.com/photo-1554866585-cd94860890b7?w=600&q=80'},
+{id:7,name:'Crate Glass x24',cat:'Crate',size:'24 x 35cl',price:12000,img:'https://images.unsplash.com/photo-1554866585-cd94860890b7?w=600&q=80'},
+{id:8,name:'Crate Can x24',cat:'Crate',size:'24 x 33cl',price:14500,img:'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600&q=80'},
+];
+const EXPLORE=[
+{t:'Hot Suya, Cold Coke',s:'SUYA NIGHT • WUSE 2',img:'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=800&q=80'},
+{t:'Party No Complete',s:'OWAMBE • GWARINPA',img:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=800&q=80'},
+{t:'Hold-up? Hold Coke',s:'TRAFFIC • JABI',img:'https://images.unsplash.com/photo-1567108456775-3e5f4e9c1e0e?w=800&q=80'},
+];
+const ABUJA={'Wuse 2':[9.076,7.483],'Wuse':[9.064,7.472],'Maitama':[9.086,7.494],'Asokoro':[9.057,7.535],'Garki':[9.026,7.489],'Central Area':[9.054,7.491],'Jabi':[9.074,7.422],'Utako':[9.062,7.444],'Gwarinpa':[9.101,7.419],'Kubwa':[9.154,7.338],'Lugbe':[9.015,7.372],'Apo':[9.008,7.495],'Durumi':[9.025,7.459],'Karu':[9.023,7.572],'Nyanya':[9.032,7.578],'Life Camp':[9.098,7.424],'Jahi':[9.083,7.435],'Katampe':[9.087,7.445]};
+const DEPOT=[9.076,7.483];
+function fmt(n){return '₦'+n.toLocaleString()}
+function showToast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function show(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scr-'+name).classList.add('active');
+  document.getElementById('mainNav').style.display=(name==='login')?'none':'flex';
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===name));
+  window.scrollTo(0,0);
+  if(name==='shop')renderShop();
+  if(name==='checkout')renderCheckout();
+  if(name==='profile')renderProfile();
+  if(name==='home')renderHome();
+}
+function switchTab(t){document.getElementById('tabLogin').style.background=t==='login'?'#fff':'transparent';document.getElementById('tabLogin').style.color=t==='login'?'#111':'#aaa';document.getElementById('tabSignup').style.background=t==='signup'?'#fff':'transparent';document.getElementById('tabSignup').style.color=t==='signup'?'#111':'#aaa';document.getElementById('formLogin').style.display=t==='login'?'block':'none';document.getElementById('formSignup').style.display=t==='signup'?'block':'none'}
+function cleanPhone(v){return (v||'').replace(/\D/g,'')}
+function normPhone(raw){let d=cleanPhone(raw);if(d.startsWith('234'))d='0'+d.slice(3);if(d.length===10&&/^[789]/.test(d))d='0'+d;return d}
+function isPhone(raw){let d=normPhone(raw);return d.length===11&&['070','071','080','081','090','091'].includes(d.slice(0,3))&&d[3]!=='0'&&/^\d{11}$/.test(d)}
+function mark(el,ok){el.classList.remove('error');if(ok)return true;el.classList.add('error','shake');setTimeout(()=>el.classList.remove('shake'),400);return false}
+function getUsers(){try{return JSON.parse(localStorage.getItem('cokeUsers')||'[]')}catch(e){return []}}
+function doSignup(){
+  let n=document.getElementById('signName'),p=document.getElementById('signPhone'),e=document.getElementById('signEmail'),pw=document.getElementById('signPass');
+  if(!(mark(n,n.value.trim().length>=3)&&mark(p,isPhone(p.value))&&mark(e,e.value.trim()===''||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value))&&mark(pw,pw.value.length>=4)))return;
+  let users=getUsers(), ph=normPhone(p.value);
+  if(users.find(u=>u.phone===ph)){showToast('Phone don sign up. Login instead.');switchTab('login');return}
+  users.push({name:n.value.trim(),phone:ph,email:e.value.trim(),pass:pw.value});localStorage.se
