@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — Coke Lagos</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#060606;color:#fff;padding-bottom:180px;-webkit-font-smoothing:antialiased}
+a{color:#fff;text-decoration:none}
+button{font-family:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(6,6,6,.92);backdrop-filter:blur(16px);padding:14px 16px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top-row b{font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;font-weight:400}
+.top-row .back{font-size:13px;background:#1a1a1a;border:1px solid rgba(255,255,255,.15);padding:8px 12px;border-radius:100px;white-space:nowrap}
+.top-row .pill{font-size:11px;background:#1a1a1a;border:1px solid rgba(255,255,255,.15);padding:7px 10px;border-radius:100px;white-space:nowrap}
+.search{margin-top:12px;background:#121212;border:1px solid rgba(255,255,255,.1);border-radius:100px;display:flex;align-items:center;gap:8px;padding:11px 14px}
+.search input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:14px}
+.search input::placeholder{color:#777}
+.filter{display:flex;gap:8px;margin:14px 16px 0;overflow-x:auto;padding-bottom:2px}
+.filter::-webkit-scrollbar{display:none}
+.filter button{white-space:nowrap;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;padding:9px 15px;border-radius:100px;font-size:12px;cursor:pointer}
+.filter button.on{background:#fff;color:#000;font-weight:700}
+.feature{margin:16px;border-radius:24px;overflow:hidden;position:relative;background:#E4000F;min-height:150px;display:flex;align-items:flex-end}
+.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.feature::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 60%)}
+.feature .ft{position:relative;z-index:2;padding:16px}
+.feature .ft span{font-size:10px;letter-spacing:1px;background:#E4000F;padding:5px 8px;border-radius:100px;font-weight:700}
+.feature .ft h2{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:30px;line-height:1;margin-top:8px}
+.feature .ft p{font-size:12px;opacity:.85;margin-top:4px}
+.sec-title{padding:6px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+.sec-title h3{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:26px}
+.sec-title span{font-size:12px;opacity:.55}
+.list{padding:0 16px;display:flex;flex-direction:column;gap:12px}
+.item{background:#121212;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:12px;display:flex;gap:12px;align-items:center}
+.item img{width:88px;height:88px;border-radius:16px;object-fit:cover;background:#222;flex-shrink:0}
+.item .info{flex:1;min-width:0}
+.item .info .tag{font-size:9px;letter-spacing:1px;background:#E4000F;padding:4px 7px;border-radius:100px;font-weight:700;display:inline-block}
+.item .info .tag.grey{background:rgba(255,255,255,.12)}
+.item .info b{font-size:15px;display:block;margin-top:6px}
+.item .info .size{font-size:11px;opacity:.55;margin-top:2px}
+.item .info .price-row{display:flex;align-items:center;gap:8px;margin-top:7px}
+.item .info .price{font-size:17px;font-weight:800}
+.item .info .old{font-size:12px;opacity:.45;text-decoration:line-through}
+.item .info .stock{font-size:11px;color:#4ADE80;margin-top:2px}
+.qty{display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0}
+.qty .add-btn{background:#fff;color:#000;border:none;padding:10px 16px;border-radius:100px;font-weight:800;font-size:13px;cursor:pointer}
+.qty .add-btn.red{background:#E4000F;color:#fff}
+.qty .ctrl{display:flex;align-items:center;gap:8px;background:#1e1e1e;border:1px solid rgba(255,255,255,.15);padding:6px 8px;border-radius:100px}
+.qty .ctrl button{width:28px;height:28px;border-radius:50%;border:none;background:#fff;color:#000;font-weight:800;font-size:16px;cursor:pointer}
+.qty .ctrl b{font-size:14px;min-width:16px;text-align:center}
+.cart-bar{position:fixed;left:12px;right:12px;bottom:92px;z-index:40;background:#E4000F;border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(228,0,15,.4);cursor:pointer}
+.cart-bar.hidden{display:none}
+.cart-bar b{font-size:14px}
+.cart-bar span{font-size:12px;opacity:.9}
+.cart-bar .go{background:#fff;color:#000;padding:8px 14px;border-radius:100px;font-weight:800;font-size:13px;white-space:nowrap}
+#cartSheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;display:none;align-items:flex-end}
+#cartSheet.open{display:flex}
+.sheet{width:100%;max-height:82vh;background:#121212;border-radius:28px 28px 0 0;padding:18px 16px 22px;overflow-y:auto}
+.sheet .handle{width:44px;height:4px;background:rgba(255,255,255,.25);border-radius:100px;margin:0 auto 14px}
+.sheet h3{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:26px}
+.sheet .empty{padding:30px 0;text-align:center;opacity:.6;font-size:13px}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);align-items:center}
+.cart-item img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#222}
+.cart-item .ci{flex:1}
+.cart-item .ci b{font-size:13px}
+.cart-item .ci span{font-size:11px;opacity:.55}
+.cart-item .ci .cp{font-size:13px;font-weight:700;margin-top:3px}
+.summary{margin-top:14px;font-size:13px}
+.summary div{display:flex;justify-content:space-between;margin-bottom:8px;opacity:.85}
+.summary div.total{font-size:16px;font-weight:800;opacity:1;border-top:1px dashed rgba(255,255,255,.2);padding-top:10px}
+.checkout{width:100%;background:#E4000F;color:#fff;border:none;padding:15px;border-radius:100px;font-weight:800;font-size:14px;margin-top:12px;cursor:pointer}
+.clear{width:100%;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2);padding:12px;border-radius:100px;margin-top:8px;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-around;padding:12px 8px calc(16px + env(safe-area-inset-bottom));z-index:30}
+.nav a{text-align:center;font-size:10px;opacity:.55;flex:1}
+.nav a.active{opacity:1}
+.nav .ico{font-size:20px;display:block;margin-bottom:3px;line-height:1}
+.nav a.active .ico{color:#FF2A2A}
+</style></head>
+<body>
+
+<div class="top">
+<div class="top-row"><a class="back" href="home.html">← Back</a><b>Coca-Cola</b><span class="pill">Lagos · Ice Cold</span></div>
+<div class="search">🔍 <input id="searchInput" placeholder="Search Coke, crate, zero..." oninput="doSearch()"></div>
+</div>
+
+<div class="filter">
+<button class="on" onclick="filterShop('all',this)">All</button>
+<button onclick="filterShop('single',this)">Single</button>
+<button onclick="filterShop('crate',this)">Crate / Pack</button>
+<button onclick="filterShop('zero',this)">Zero Sugar</button>
+</div>
+
+<div class="feature"><img src="coke-pour.jpg" onerror="this.style.display='none'"><div class="ft"><span>🔥 TODAY ONLY</span><h2>Buy Crate, Get Ice Free</h2><p>Every crate order today go come with free ice + free delivery for Lekki / Ikeja.</p></div></div>
+
+<div class="sec-title"><h3>Shop Coke</h3><span id="countLabel">8 items</span></div>
+
+<div class="list" id="shopList"></div>
+
+<div class="cart-bar hidden" id="cartBar" onclick="openCart()">
+<div><b id="cartBarText">Cart · 0</b><br><span id="cartBarSub">Tap to view your order</span></div>
+<div class="go" id="cartBarTotal">₦0 →</div>
+</div>
+
+<div id="cartSheet" onclick="if(event.target===this)closeCart()">
+<div class="sheet">
+<div class="handle"></div>
+<h3>Your Cart 🛒</h3>
+<div id="cartItems"></div>
+<div id="summaryBox"></div>
+<button class="checkout" id="checkoutBtn" onclick="goCheckout()">Proceed to Checkout →</button>
+<button class="clear" onclick="clearCart()">Clear Cart</button>
+<button class="clear" onclick="closeCart()">Continue Shopping</button>
+</div>
+</div>
+
+<div class="nav">
+<a href="home.html"><span class="ico">⌂</span>Home</a>
+<a href="home.html#storiesDown"><span class="ico">◎</span>Stories</a>
+<a href="shop.html" class="active"><span class="ico">▣</span>Shop</a>
+<a href="home.html"><span class="ico">○</span>Profile</a>
+</div>
+
+<script>
+const PRODUCTS=[
+{id:1,name:'Classic PET',size:'50cl · 500ml',price:600,old:750,tag:'BEST SELLER',type:'single',img:'coke-50cl.jpg'},
+{id:2,name:'Glass Bottle',size:'35cl · 350ml',price:500,old:0,tag:'',type:'single',img:'coke-glass-35cl.jpg'},
+{id:3,name:'Zero Sugar Can',size:'33cl · 330ml',price:700,old:0,tag:'ZERO SUGAR',type:'zero',img:'coke-zero-33cl.jpg'},
+{id:4,name:'Classic Can',size:'33cl · 330ml',price:650,old:0,tag:'',type:'single',img:'coke-can-33cl.jpg'},
+{id:5,name:'Big PET — Family',size:'1.5 Litre · 150cl',price:1800,old:2100,tag:'',type:'single',img:'coke-150cl.jpg'},
+{id:6,name:'PET Pack x12',size:'12 x 50cl = 6 Litres',price:6500,old:7200,tag:'SAVE ₦700',type:'crate',img:'coke-pack-12.jpg'},
+{id:7,name:'Crate Glass x24',size:'24 x 35cl = 8.4 Litres',price:12000,old:0,tag:'CRATE',type:'crate',img:'coke-crate-24.jpg'},
+{id:8,name:'Crate Can x24',size:'24 x 33cl = 7.92 Litres',price:14500,old:0,tag:'CRATE',type:'crate',img:'coke-crate-can.jpg'},
+];
+let cart=JSON.parse(localStorage.getItem('cokeCart')||'{}');
+let curFilter='all', curSearch='';
+function fmt(n){return '₦'+n.toLocaleString()}
+function save(){localStorage.setItem('cokeCart',JSON.stringify(cart));renderCartBar()}
+function renderList(){
+  let list=document.getElementById('shopList');list.innerHTML='';
+  let filtered=PRODUCTS.filter(p=>{
+    if(curFilter!=='all' && p.type!==curFilter) return false;
+    if(curSearch && !p.name.toLowerCase().includes(curSearch)) return false;
+    return true;
+  });
+  document.getElementById('countLabel').textContent=filtered.length+' items';
+  if(!filtered.length){list.innerHTML='<p style="opacity:.6;font-size:13px;padding:10px">No Coke found. Try another search.</p>';return}
+  filtered.forEach(p=>{
+    let q=cart[p.id]||0;
+    let div=document.createElement('div');div.className='item';
+    div.innerHTML=`<img src="${p.img}" onerror="this.src='coke-pour.jpg'">
+    <div class="info">${p.tag?`<span class="tag">${p.tag}</span>`:''}<b>${p.name}</b><div class="size">${p.size}</div><div class="price-row"><span class="price">${fmt(p.price)}</span>${p.old?`<span class="old">${fmt(p.old)}</span>`:''}</div><div class="stock">● Ice Cold · In Stock</div></div>
+    <div class="qty">${q===0?`<button class="add-btn ${p.type==='crate'?'red':''}" onclick="changeQty(${p.id},1)">Add +</button>`:`<div class="ctrl"><button onclick="changeQty(${p.id},-1)">−</button><b>${q}</b><button onclick="changeQty(${p.id},1)">+</button></div><span style="font-size:11px;opacity:.6">${fmt(p.price*q)}</span>`}</div>`;
+    list.appendChild(div);
+  });
+}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();renderList();renderCart()}
+function filterShop(t,btn){curFilter=t;document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderList()}
+function doSearch(){curSearch=document.getElementById('searchInput').value.toLowerCase();renderList()}
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function cartTotal(){return Object.entries(cart).reduce((sum,[id,q])=>{let p=PRODUCTS.find(x=>x.id==id);return sum+(p?p.price*q:0)},0)}
+function renderCartBar(){
+  let bar=document.getElementById('cartBar');
+  let c=cartCount(),t=cartTotal();
+  if(c===0){bar.classList.add('hidden');return}
+  bar.classList.remove('hidden');
+  document.getElementById('cartBarText').textContent=`Cart · ${c} item${c>1?'s':''}`;
+  document.getElementById('cartBarSub').textContent='Tap to view your order';
+  document.getElementById('cartBarTotal').textContent=fmt(t)+' →';
+}
+function openCart(){renderCart();document.getElementById('cartSheet').classList.add('open')}
+function closeCart(){document.getElementById('cartSheet').classList.remove('open')}
+function renderCart(){
+  let box=document.getElementById('cartItems');let sumBox=document.getElementById('summaryBox');
+  if(!cartCount()){box.innerHTML='<div class="empty">Your cart empty. Add cold Coke first 🧊</div>';sumBox.innerHTML='';document.getElementById('checkoutBtn').style.display='none';return}
+  document.getElementById('checkoutBtn').style.display='block';
+  box.innerHTML='';
+  Object.entries(cart).forEach(([id,q])=>{
+    let p=PRODUCTS.find(x=>x.id==id);if(!p)return;
+    let d=document.createElement('div');d.className='cart-item';
+    d.innerHTML=`<img src="${p.img}" onerror="this.src='coke-pour.jpg'"><div class="ci"><b>${p.name}</b><br><span>${p.size}</span><div class="cp">${fmt(p.price)} × ${q} = ${fmt(p.price*q)}</div></div><div class="qty"><div class="ctrl"><button onclick="changeQty(${p.id},-1)">−</button><b>${q}</b><button onclick="changeQty(${p.id},1)">+</button></div></div>`;
+    box.appendChild(d);
+  });
+  let sub=cartTotal(), del=sub>=10000?0:500, total=sub+del;
+  sumBox.innerHTML=`<div class="summary"><div><span>Subtotal</span><b>${fmt(sub)}</b></div><div><span>Delivery</span><b>${del===0?'FREE':fmt(del)}</b></div><div><span>Ice Pack</span><b>FREE</b></div><div class="total"><span>Total</span><b>${fmt(total)}</b></div><p style="font-size:11px;opacity:.55;margin-top:6px">Free delivery for orders above ₦10,000. Delivery for Lekki / Ikeja in 18-30 mins.</p></div>`;
+}
+function clearCart(){cart={};save();renderList();renderCart()}
+function goCheckout(){
+  if(!cartCount()){alert('Your cart empty. Add Coke first');return}
+  window.location.href='checkout.html';
+}
+renderList();renderCartBar();
+</script>
+</body></html>
