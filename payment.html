@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment — Coke Abuja</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#060606;color:#fff;padding-bottom:120px}
+a{color:#fff;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(6,6,6,.92);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.top b{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px}
+.top .back{font-size:13px;background:#1a1a1a;padding:8px 12px;border-radius:100px}
+.wrap{padding:16px}
+h2{font-family:'Instrument Serif',serif;font-style:italic;font-size:30px}
+.sub{font-size:12px;opacity:.55;margin-top:4px}
+.card{background:#121212;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:16px;margin-top:14px}
+.card h3{font-size:14px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;opacity:.85}
+.row.total{font-size:17px;font-weight:800;opacity:1;border-top:1px dashed rgba(255,255,255,.2);padding-top:10px}
+.pay-opt{border:2px solid #E4000F;background:#2a0a0a;border-radius:16px;padding:14px;margin-bottom:10px}
+.pay-opt b{display:block}
+.pay-opt span{font-size:11px;opacity:.6}
+.pay-btn{position:fixed;left:12px;right:12px;bottom:18px;background:#E4000F;color:#fff;border:none;padding:16px;border-radius:100px;font-weight:800;font-size:15px}
+.bank-box{background:#0a0a0a;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-top:12px}
+.bank-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
+.bank-row:last-child{border-bottom:none}
+.bank-row span{opacity:.6;font-size:12px}
+.bank-row b{font-size:15px;letter-spacing:.5px}
+.copy-btn{background:#fff;color:#000;border:none;padding:8px 12px;border-radius:100px;font-weight:700;font-size:12px;cursor:pointer}
+.warn{background:rgba(255,193,7,.12);border:1px solid rgba(255,193,7,.4);border-radius:14px;padding:12px;font-size:12px;line-height:1.6;margin-top:12px}
+.warn b{color:#FFC107}
+.steps{font-size:12px;line-height:1.9;opacity:.85;margin-top:12px}
+.steps b{color:#fff}
+#trackBox{display:none}
+.progress{height:7px;background:rgba(255,255,255,.12);border-radius:100px;overflow:hidden;margin:14px 0}
+.progress i{display:block;height:100%;background:#E4000F;width:15%;transition:width 1s}
+.step{display:flex;gap:12px;padding:10px 0;opacity:.35}
+.step.done{opacity:1}
+.step .dot{width:30px;height:30px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center}
+.step.done .dot{background:#E4000F}
+</style></head>
+<body>
+<div class="top"><a class="back" href="checkout.html">← Back</a><b>Coca-Cola</b><span style="font-size:11px;background:#E4000F;padding:6px 9px;border-radius:100px">PAYMENT</span></div>
+
+<div class="wrap" id="payForm">
+<h2>Payment</h2><p class="sub" id="custLine"></p>
+<div class="card"><h3>Deliver To</h3><p id="addrLine" style="font-size:13px;line-height:1.5"></p></div>
+
+<div class="card"><h3>Choose Payment</h3>
+<div class="pay-opt"><b>🏦 Bank Transfer — Palmpay</b><span>Secure — Transfer, then upload receipt</span></div>
+
+<div class="bank-box">
+<div class="bank-row"><span>Bank</span><b>Palmpay</b></div>
+<div class="bank-row"><span>Account Number</span><b>7072369543</b></div>
+<div class="bank-row"><span>Account Name</span><b>Jane Omuwa</b></div>
+<div class="bank-row"><span>Amount to Pay</span><b id="payAmount" style="color:#FF6B00">₦0</b></div>
+</div>
+<button onclick="copyAcct()" style="width:100%;background:#fff;color:#000;border:none;padding:12px;border-radius:100px;font-weight:700;margin-top:12px">📋 Copy Account Number</button>
+
+<div class="steps">
+<b>How to pay:</b><br>
+1. Copy account number above<br>
+2. Open your bank app / Palmpay / Opay<br>
+3. Transfer exact amount to <b>Jane Omuwa — 7072369543 — Palmpay</b><br>
+4. Come back, press <b>I Have Paid</b> below<br>
+5. Upload receipt for scanning
+</div>
+
+<div class="warn">⚠️ <b>Secured:</b> Abeg transfer <b>exact amount</b> only. No send to any other account. Seller go confirm receipt for WhatsApp before rider go move. No Pay on Delivery.</div>
+
+<div style="margin-top:14px"><div class="row"><span>Subtotal</span><b id="subEl"></b></div><div class="row"><span>Delivery — Abuja</span><b id="delEl"></b></div><div class="row"><span>Ice Pack</span><b>FREE</b></div><div class="row total"><span>Total</span><b id="totalEl"></b></div></div>
+</div>
+</div>
+
+<div class="wrap" id="trackBox">
+<div style="text-align:center;padding:14px 0"><div style="font-size:44px">✅</div><h2 style="font-size:26px">Order Received!</h2><p class="sub">Order <b id="orderIdLabel"></b> — We dey confirm your transfer.</p></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>Track Your Coke 🧊</b><span id="statusBadge" style="font-size:11px;background:#FFC107;color:#000;padding:5px 9px;border-radius:100px">VERIFYING</span></div>
+<div class="progress"><i id="progressBar"></i></div>
+<div style="text-align:center;background:#1a1a1a;padding:11px;border-radius:12px;font-size:13px">⏱ Confirming transfer — <b id="etaLabel" style="color:#FF6B00">Please upload receipt</b></div>
+<div style="margin-top:12px">
+<div class="step done"><div class="dot">✓</div><div><b>Order Received</b></div></div>
+<div class="step" id="step2"><div class="dot">🔍</div><div><b>Verifying Receipt</b></div></div>
+<div class="step" id="step3"><div class="dot">🧊</div><div><b>Packing Ice Cold</b></div></div>
+<div class="step" id="step4"><div class="dot">🛵</div><div><b>Rider On The Way</b></div></div>
+</div>
+<button onclick="window.location.href='order.html'" style="width:100%;background:#E4000F;color:#fff;border:none;padding:13px;border-radius:100px;font-weight:700;margin-top:12px">Go to Order Page — Upload Receipt →</button>
+<button onclick="window.location.href='home.html'" style="width:100%;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2);padding:12px;border-radius:100px;margin-top:8px">Back to Home</button>
+</div>
+</div>
+
+<button class="pay-btn" id="payBtn" onclick="payNow()">I Have Paid — Upload Receipt →</button>
+<script>
+let data=JSON.parse(localStorage.getItem('cokeCheckout')||'{}');
+function fmt(n){return '₦'+n.toLocaleString()}
+if(!data.name){document.querySelector('.wrap').innerHTML='<p style="text-align:center;padding:40px">No checkout data. <a href="checkout.html" style="text-decoration:underline">Go back to Checkout</a></p>';document.getElementById('payBtn').style.display='none'}
+else{
+  document.getElementById('custLine').textContent=data.name+' • '+data.phone+' • '+data.email;
+  document.getElementById('addrLine').textContent=data.area+' — '+data.address;
+  let del=data.total>=10000?0:500; let cartTotal=data.total-del;
+  document.getElementById('subEl').textContent=fmt(cartTotal);
+  document.getElementById('delEl').textContent=del===0?'FREE':fmt(del);
+  document.getElementById('totalEl').textContent=fmt(data.total);
+  document.getElementById('payAmount').textContent=fmt(data.total);
+  document.getElementById('payBtn').textContent='I Have Paid '+fmt(data.total)+' — Upload Receipt →';
+}
+function copyAcct(){
+  navigator.clipboard.writeText('7072369543').then(()=>{alert('Copied: 7072369543 — Palmpay — Jane Omuwa')}).catch(()=>{alert('Account: 7072369543 — Palmpay — Jane Omuwa')});
+}
+function payNow(){
+  // Save order as PENDING — go to order.html for Notification + Receipt Scanning + WhatsApp
+  let oid='CK-'+Math.floor(1000+Math.random()*9000);
+  let order = {...data, id:oid, paymentMethod:'Bank Transfer — Palmpay', bank:{number:'7072369543', name:'Jane Omuwa', bank:'Palmpay'}, status:'pending-receipt', time:new Date().toLocaleString()};
+  // Make order.html fit read am — e dey use cokeLastOrder
+  localStorage.setItem('cokeLastOrder', JSON.stringify({id:oid, cart: JSON.parse(localStorage.getItem('cokeCart')||'{}'), customer:{name:data.name, phone:data.phone, email:data.email, address:data.area+' — '+data.address}, total:data.total, time:new Date().toLocaleString(), paymentMethod:'Bank Transfer'}));
+  localStorage.setItem('cokeCheckout', JSON.stringify(order));
+  // Show small tracking state first, then go order.html
+  document.getElementById('payForm').style.display='none';
+  document.getElementById('payBtn').style.display='none';
+  document.getElementById('trackBox').style.display='block';
+  document.getElementById('orderIdLabel').textContent=oid;
+  setTimeout(()=>{ window.location.href='order.html'; }, 1200);
+}
+</script>
+</body></html>
