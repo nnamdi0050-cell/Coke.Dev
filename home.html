@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COKE — Lagos Hot? Coke Cold.</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#fff;background:#000;overflow-x:hidden}
+a{color:#fff;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+/* VIDEO BACKGROUND — FOR WHOLE PAGE */
+#bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.35}
+#bgOverlay{position:fixed;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,.85) 70%,#000);z-index:1;pointer-events:none}
+.page{position:relative;z-index:2}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.55);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.topbar .welcome{font-size:13px;line-height:1.2;cursor:pointer}
+.topbar .welcome b{font-size:15px;font-weight:700}
+.topbar .welcome span{font-size:11px;opacity:.6}
+.topbar .profile-btn{width:38px;height:38px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.hero{position:relative;width:100%;height:82vh;min-height:580px;overflow:hidden;background:transparent}
+.hero video{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.2),transparent 40%,rgba(0,0,0,.7) 75%,#000 100%)}
+.hero-inner{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:16px 20px 0}
+.hero-brand{display:flex;justify-content:space-between;align-items:center}
+.hero-brand .logo{font-family:'Instrument Serif',serif;font-style:italic;font-size:26px}
+.hero-brand .live{font-size:11px;letter-spacing:1px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);padding:6px 10px;border-radius:100px;display:flex;gap:6px;align-items:center}
+.hero-brand .live i{width:6px;height:6px;background:#FF2A2A;border-radius:50%;display:block;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
+.hero-copy{margin-top:auto;margin-bottom:28px;max-width:340px}
+.hero-copy .eyebrow{font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.75}
+.hero-copy h1{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:58px;line-height:.95;letter-spacing:-1.5px;margin-top:12px;min-height:112px}
+.hero-copy h1 em{color:#FF2A2A}
+.hero-copy .cursor{display:inline-block;width:2px;height:44px;background:#fff;vertical-align:middle;animation:blink .8s infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.hero-copy p{font-size:14px;line-height:1.6;opacity:.82;margin-top:14px;max-width:310px}
+.hero-cta{display:flex;gap:10px;margin-top:18px}
+.hero-cta a{padding:12px 18px;border-radius:100px;font-weight:600;font-size:13px}
+.cta-red{background:#E4000F}
+.cta-ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px)}
+.content{padding-bottom:110px}
+.sec{padding:22px 0 0 16px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;padding-right:16px;margin-bottom:14px}
+.sec-head h2{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:32px;letter-spacing:-1px}
+.sec-head h2 i{font-family:'Inter',sans-serif;font-style:normal;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-left:6px}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-right:16px}
+.product{background:rgba(18,18,18,.88);border:1px solid rgba(255,255,255,.07);border-radius:20px;overflow:hidden;position:relative;backdrop-filter:blur(8px)}
+.product img{width:100%;height:152px;object-fit:cover;background:#222}
+.badge{position:absolute;top:10px;left:10px;background:#E4000F;font-size:9px;letter-spacing:1px;font-weight:700;padding:5px 8px;border-radius:100px}
+.badge.dark{background:rgba(0,0,0,.65);backdrop-filter:blur(8px)}
+.product .info{padding:12px}
+.product b{font-size:13px;display:block}
+.product .size{font-size:11px;opacity:.55;margin-top:3px}
+.product .price{font-size:16px;font-weight:700;margin-top:8px}
+.product .meta{font-size:11px;opacity:.55;margin-top:2px}
+.add{margin:10px 12px 12px;background:#fff;color:#000;border:none;padding:11px;border-radius:100px;font-weight:700;width:calc(100% - 24px);font-size:13px}
+.add.red{background:#E4000F;color:#fff}
+.filter{display:flex;gap:8px;margin-bottom:14px;padding-right:16px}
+.filter button{border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.4);color:#fff;padding:8px 14px;border-radius:100px;font-size:12px}
+.filter button.on{background:#fff;color:#000;font-weight:700}
+.bottom-wrap{margin:28px 16px 0}
+.bottom-wrap h2{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:32px;letter-spacing:-1px}
+.bottom-wrap .sub{font-size:12px;opacity:.55;margin-top:4px}
+.story-cards{display:flex;gap:12px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x mandatory}
+.story-cards::-webkit-scrollbar{display:none}
+.s-card{flex:0 0 148px;height:216px;border-radius:22px;overflow:hidden;position:relative;cursor:pointer;border:1px solid rgba(255,255,255,.14);background:#111}
+.s-card video{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.s-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15),transparent 35%,rgba(0,0,0,.88));pointer-events:none}
+.s-card .dur{position:absolute;top:10px;left:10px;z-index:2;background:rgba(0,0,0,.55);font-size:10px;font-weight:600;padding:5px 8px;border-radius:100px}
+.s-card .live{position:absolute;top:10px;right:10px;z-index:2;background:#E4000F;font-size:9px;font-weight:700;letter-spacing:1px;padding:5px 7px;border-radius:100px}
+.s-card .txt{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;pointer-events:none}
+.s-card .txt b{font-size:15px;display:block}
+.s-card .txt span{font-size:11px;opacity:.8;display:block;margin-top:2px}
+.s-card .txt i{font-style:normal;font-size:10px;opacity:.65;display:block;margin-top:6px}
+.s-card .mute-tag{position:absolute;right:10px;bottom:58px;z-index:2;background:rgba(0,0,0,.55);font-size:10px;padding:5px 8px;border-radius:100px}
+.review-head{margin-top:26px;background:rgba(18,18,18,.9);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:18px;display:flex;gap:16px;align-items:center}
+.review-head .big{font-size:38px;font-weight:800;line-height:1}
+.review-head .big span{font-size:16px;color:#FFC107}
+.review-head .bars{flex:1}
+.review-head .bar-row{display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:6px;opacity:.85}
+.review-head .bar-row .track{flex:1;height:5px;background:rgba(255,255,255,.12);border-radius:100px;overflow:hidden}
+.review-head .bar-row .fill{height:100%;background:#FFC107;border-radius:100px}
+.reviews{display:flex;gap:12px;overflow-x:auto;padding:14px 2px 4px;scroll-snap-type:x mandatory}
+.reviews::-webkit-scrollbar{display:none}
+.rev{flex:0 0 248px;background:rgba(18,18,18,.9);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:16px}
+.rev .top{display:flex;align-items:center;gap:10px}
+.rev .ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#E4000F,#FF6B00);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.rev .top b{font-size:13px;display:block}
+.rev .top span{font-size:11px;opacity:.55}
+.rev .stars{color:#FFC107;font-size:12px;letter-spacing:2px;margin:10px 0 8px}
+.rev p{font-size:13px;line-height:1.55;opacity:.85}
+.rev .tag{margin-top:12px;display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font-size:11px;padding:6px 9px;border-radius:100px}
+.send-card{margin-top:22px;background:linear-gradient(135deg,#1a0000,#E4000F 60%,#FF3D00);border-radius:26px;padding:24px;overflow:hidden;position:relative}
+.send-card::after{content:'COKE';position:absolute;right:-10px;bottom:-18px;font-size:90px;font-weight:900;opacity:.08}
+.send-card h2{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:36px;line-height:.95;position:relative;z-index:2}
+.send-card p{font-size:13px;opacity:.9;margin-top:10px;position:relative;z-index:2;max-width:240px;line-height:1.5}
+.send-avatars{display:flex;margin-top:14px;position:relative;z-index:2;align-items:center;gap:8px}
+.send-avatars .stack{display:flex}
+.send-avatars .stack span{width:28px;height:28px;border-radius:50%;border:2px solid #E4000F;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-left:-6px}
+.send-avatars .stack span:first-child{margin-left:0}
+.send-card a{display:inline-block;background:#fff;color:#000;padding:12px 18px;border-radius:100px;font-weight:700;font-size:13px;margin-top:16px;position:relative;z-index:2}
+.banner-foot{text-align:center;padding:22px 0 0;font-size:11px;opacity:.4;letter-spacing:1px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.85);backdrop-filter:blur(16px);display:flex;justify-content:space-around;padding:12px 0 18px;border-top:1px solid rgba(255,255,255,.08);z-index:20}
+.nav div{text-align:center;font-size:10px;opacity:.55;cursor:pointer}.nav div.active{opacity:1}.nav .ico{font-size:18px;display:block;margin-bottom:3px}
+#storyViewer{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column}
+#storyViewer video{width:100%;height:100%;object-fit:cover}
+#storyViewer .close{position:absolute;top:52px;right:12px;z-index:6;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.4);width:36px;height:36px;border-radius:50%}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);background:#fff;color:#111;padding:12px 18px;border-radius:100px;font-weight:700;font-size:13px;z-index:200;transition:.5s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style></head>
+<body>
+
+<!-- VIDEO BACKGROUND — SAME VIDEO AS HERO, PLAYING BEHIND EVERYTHING -->
+<video id="bgVideo" autoplay muted loop playsinline preload="auto" poster="coke-pour.jpg" src="hero.mp4"></video>
+<div id="bgOverlay"></div>
+
+<div class="page">
+<div class="topbar">
+<div class="welcome" onclick="window.location.href='profile.html'"><b id="welcomeName">Welcome, Guest</b><br><span>Tap to view your profile →</span></div>
+<div style="display:flex;gap:8px;align-items:center"><span id="cartBadge" onclick="window.location.href='checkout.html'" style="font-size:12px;background:#1a1a1a;border:1px solid rgba(255,255,255,.15);padding:7px 10px;border-radius:100px;cursor:pointer">Cart · 0</span><div class="profile-btn" id="profileAvatar" onclick="window.location.href='profile.html'">G</div></div>
+</div>
+
+<div class="hero">
+<video autoplay muted loop playsinline preload="metadata" poster="coke-pour.jpg" src="hero.mp4"></video>
+<div class="hero-inner">
+<div class="hero-brand"><div class="logo">Coca-Cola</div><div class="live"><i></i> ABUJA · ICE COLD</div></div>
+<div class="hero-copy">
+<div class="eyebrow">Coke · Abuja · Right Now</div>
+<h1><span id="typed"></span><span class="cursor"></span></h1>
+<p>Hot sun. Traffic. Wahala. One cold Coke settles everything.</p>
+<div class="hero-cta"><a class="cta-red" href="shop.html">Order Cold Coke</a><a class="cta-ghost" href="explore.html">Stories</a></div>
+</div>
+</div>
+</div>
+
+<div class="content">
+<div class="sec" id="shop"><div class="sec-head"><div><h2>Shop <i>Naira · Abuja</i></h2></div><a href="shop.html">View all</a></div>
+<div class="filter"><button class="on" onclick="filterShop('all',this)">All</button><button onclick="filterShop('single',this)">Single</button><button onclick="filterShop('crate',this)">Crate / Pack</button></div>
+<div class="shop">
+<div class="product" data-type="single"><span class="badge">BEST SELLER</span><img src="coke-50cl.jpg" onerror="this.src='coke-pour.jpg'"><div class="info"><b>Classic PET</b><div class="size">50cl · 500ml</div><div class="price">₦600</div><div class="meta">Ice Cold · In Stock</div></div><button class="add red" onclick="addCart(1)">Add +</button></div>
+<div class="product" data-type="single"><img src="coke-glass-35cl.jpg" onerror="this.src='coke-pour.jpg'"><div class="info"><b>Glass Bottle</b><div class="size">35cl · 350ml</div><div class="price">₦500</div><div class="meta">Ice Cold · In Stock</div></div><button class="add" onclick="addCart(2)">Add +</button></div>
+<div class="product" data-type="single"><span class="badge dark">ZERO SUGAR</span><img src="coke-zero-33cl.jpg" onerror="this.src='coke-pour.jpg'"><div class="info"><b>Zero Sugar Can</b><div class="size">33cl · 330ml</div><div class="price">₦700</div><div class="meta">Ice Cold · In Stock</div></div><button class="add" onclick="addCart(3)">Add +</button></div>
+<div class="product" data-type="single"><img src="coke-can-33cl.jpg" onerror="this.src='coke-pour.jpg'"><div class="info"><b>Classic Can</b><div class="size">33cl · 330ml</div><div class="price">₦650</div><div class="meta">Ice Cold · In Stock</div></div><button class="add" onclick="addCart(4)">Add +</button></div>
+<div class="product" data-type="single"><img src="coke-150cl.jpg" onerror="this.src='coke-pour.jpg'"><div class="info"><b>Big PET — Family</b><div class="size">1.5 Litre · 150cl</div><div class="price">₦1,800</div><div class="meta">Ice Cold · In Stock</div></div><button class="add" onclick="addCart(5)">Add +</button></div>
+<div class="product" data-type="crate"><span class="badge">SAVE ₦700</span><img src="coke-pack-12.jpg" onerror="this.src='coke-pour.jpg'"><div class="info"><b>PET Pack x12</b><div class="size">12 x 50cl = 6 Litres</div><div class="price">₦6,500</div><div class="meta">Party Pack · In Stock</div></div><button class="add red" onclick="addCart(6)">Add +</button></div>
+<div class="product" data-type="crate"><span class="badge">CRATE</span><img src="coke-crate-24.jpg" onerror="this.src='coke-pour.jpg'"><div class="info"><b>Crate Glass x24</b><div class="size">24 x 35cl = 8.4 Litres</div><div class="price">₦12,000</div><div class="meta">Party Pack · Returnable</div></div><button class="add red" onclick="addCart(7)">Add +</button></div>
+<div class="product" data-type="crate"><span class="badge">CRATE</span><img src="coke-crate-can.jpg" onerror="this.src='coke-pour.jpg'"><div class="info"><b>Crate Can x24</b><div class="size">24 x 33cl = 7.92 Litres</div><div class="price">₦14,500</div><div class="meta">Party Pack · In Stock</div></div><button class="add red" onclick="addCart(8)">Add +</button></div>
+</div></div>
+
+<div class="bottom-wrap" id="storiesDown">
+<h2>Coke Stories</h2><p class="sub">Video dey play already — tap for full screen + sound</p>
+<div class="story-cards">
+<div class="s-card" onclick="openStory(0)"><video autoplay muted loop playsinline preload="auto" src="story-suya.mp4"></video><span class="dur">0:14</span><span class="live">LIVE</span><span class="mute-tag">🔇 Tap for sound</span><div class="txt"><b>Suya Night</b><span>Hot suya, cold Coke.</span><i>TAP FOR FULL SCREEN →</i></div></div>
+<div class="s-card" onclick="openStory(1)"><video autoplay muted loop playsinline preload="auto" src="story-owambe.mp4"></video><span class="dur">0:12</span><span class="mute-tag">🔇 Tap for sound</span><div class="txt"><b>Owambe</b><span>Party no complete.</span><i>TAP FOR FULL SCREEN →</i></div></div>
+<div class="s-card" onclick="openStory(2)"><video autoplay muted loop playsinline preload="auto" src="story-traffic.mp4"></video><span class="dur">0:10</span><span class="mute-tag">🔇 Tap for sound</span><div class="txt"><b>Traffic</b><span>Hold-up? Hold Coke.</span><i>TAP FOR FULL SCREEN →</i></div></div>
+<div class="s-card" onclick="openStory(3)"><video autoplay muted loop playsinline preload="auto" src="story-game.mp4"></video><span class="dur">0:15</span><span class="mute-tag">🔇 Tap for sound</span><div class="txt"><b>Game Night</b><span>90 mins, one Coke.</span><i>TAP FOR FULL SCREEN →</i></div></div>
+<div class="s-card" onclick="openStory(4)"><video autoplay muted loop playsinline preload="auto" src="story-midnight.mp4"></video><span class="dur">0:11</span><span class="mute-tag">🔇 Tap for sound</span><div class="txt"><b>Midnight</b><span>Quiet. Cold. Perfect.</span><i>TAP FOR FULL SCREEN →</i></div></div>
+</div>
+
+<div class="review-head"><div><div class="big">4.9 <span>★</span></div><div style="font-size:11px;opacity:.6;margin-top:4px">12,400+ ratings · Abuja</div></div><div class="bars"><div class="bar-row">5★<div class="track"><div class="fill" style="width:89%"></div></div>89%</div><div class="bar-row">4★<div class="track"><div class="fill" style="width:8%"></div></div>8%</div><div class="bar-row">3★<div class="track"><div class="fill" style="width:3%"></div></div>3%</div></div></div>
+<div class="reviews">
+<div class="rev"><div class="top"><div class="ava">A</div><div><b>Ada O. ✓ Verified</b><span>Wuse 2 · Crate Glass x24</span></div></div><div class="stars">★★★★★</div><p>"Cold reach my door in 18 mins. Still get ice. I no expect am like that."</p><span class="tag">Delivered in 18 mins</span></div>
+<div class="rev"><div class="top"><div class="ava" style="background:linear-gradient(135deg,#111,#444)">T</div><div><b>Tunde B. ✓ Verified</b><span>Gwarinpa · PET Pack x12</span></div></div><div class="stars">★★★★★</div><p>"Order for owambe. Crate full, cold well well. Guests still dey talk am."</p><span class="tag">Owambe Order</span></div>
+<div class="rev"><div class="top"><div class="ava" style="background:linear-gradient(135deg,#7A00FF,#E4000F)">C</div><div><b>Chiamaka N. ✓ Verified</b><span>Jabi · Zero Sugar Can</span></div></div><div class="stars">★★★★★</div><p>"Zero sugar but taste still correct. This na my every week order now."</p><span class="tag">Repeat Customer</span></div>
+</div>
+
+<div class="send-card"><h2>Somebody needs<br>a Coke.</h2><p>Send one to your person now. E go reach cold, with your name for am.</p><div class="send-avatars"><div class="stack"><span style="background:#111">A</span><span style="background:#E4000F">T</span><span style="background:#fff;color:#000">C</span><span style="background:#222">+2k</span></div><span style="font-size:12px;opacity:.9">2,418 people don send Coke today</span></div><a href="shop.html">Send a Coke →</a></div>
+<div class="banner-foot">COCA-COLA · TASTE THE FEELING · ABUJA</div>
+</div>
+</div>
+</div>
+
+<div class="nav">
+<div class="active" onclick="window.location.href='home.html'"><span class="ico">⌂</span>Home</div>
+<div onclick="window.location.href='explore.html'"><span class="ico">◎</span>Explore</div>
+<div onclick="window.location.href='shop.html'"><span class="ico">▣</span>Shop</div>
+<div onclick="window.location.href='profile.html'"><span class="ico">○</span>Profile</div>
+</div>
+
+<div id="storyViewer"><button class="close" onclick="closeStory()">✕</button><video id="storyVideo" playsinline controls></video></div>
+<div id="toast" class="toast">Added to bag</div>
+
+<script>
+function showToast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+let typedEl=document.getElementById('typed');let lines=['Abuja Hot?','Coke Cold.'];let li=0,ci=0,del=false;
+function typeLoop(){let cur=lines[li];if(!del){ci++;typedEl.innerHTML=cur.slice(0,ci);if(ci>=cur.length){del=true;setTimeout(typeLoop,1200);return}}else{ci--;typedEl.innerHTML=cur.slice(0,ci);if(ci<=0){del=false;li=(li+1)%lines.length}}setTimeout(typeLoop,del?40:80)}typeLoop();
+let sess=null;try{sess=JSON.parse(localStorage.getItem('cokeSession')||'null')}catch(e){}
+if(sess&&sess.name){document.getElementById('welcomeName').textContent='Welcome, '+sess.name.split(' ')[0];document.getElementById('profileAvatar').textContent=sess.name.charAt(0).toUpperCase()}
+let cart={};try{cart=JSON.parse(localStorage.getItem('cokeCart')||'{}')}catch(e){cart={}}
+function updateCart(){document.getElementById('cartBadge').textContent='Cart · '+Object.values(cart).reduce((a,b)=>a+b,0);localStorage.setItem('cokeCart',JSON.stringify(cart))}
+function addCart(id){cart[id]=(cart[id]||0)+1;updateCart();showToast('Added to bag')}updateCart();
+function filterShop(t,btn){document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('.product').forEach(p=>p.style.display=(t==='all'||p.dataset.type===t)?'block':'none')}
+const STORIES=['story-suya.mp4','story-owambe.mp4','story-traffic.mp4','story-game.mp4','story-midnight.mp4'];
+function openStory(i){let v=document.getElementById('storyVideo');document.getElementById('storyViewer').style.display='flex';v.src=STORIES[i];v.muted=false;v.play().catch(()=>{})}
+function closeStory(){let v=document.getElementById('storyVideo');v.pause();v.src='';document.getElementById('storyViewer').style.display='none'}
+</script>
+</body></html>
