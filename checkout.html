@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Coke Abuja</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#080808;color:#fff;padding-bottom:110px;-webkit-font-smoothing:antialiased}
+a{color:#fff;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.92);backdrop-filter:blur(16px);padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between}
+.top b{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;font-weight:400}
+.top .back{font-size:13px;background:#1a1a1a;border:1px solid rgba(255,255,255,.14);padding:8px 12px;border-radius:100px}
+.wrap{padding:16px}
+h2{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:30px}
+.sub{font-size:12px;opacity:.5;margin-top:4px}
+.card{background:#111;border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:18px;margin-top:14px}
+.card h3{font-size:14px;font-weight:600}
+.item-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.item-row:last-child{border:none}
+.item-row img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.item-row .ii{flex:1}
+.item-row .ii b{font-size:13px}
+.item-row .ii span{font-size:11px;opacity:.55}
+.item-row .pr{font-size:13px;font-weight:700;text-align:right}
+label{font-size:12px;opacity:.65;display:block;margin:16px 0 7px;font-weight:500}
+input,select,textarea{width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,.11);color:#fff;padding:14px 15px;border-radius:14px;font-size:14px;outline:none;font-family:inherit;transition:border .2s, box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:rgba(255,255,255,.35)}
+input::placeholder,textarea::placeholder{color:#6b6b6b}
+/* ONLY RED BOX IF WRONG */
+input.invalid,select.invalid,textarea.invalid{border-color:#E4000F !important;box-shadow:0 0 0 1px #E4000F}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gps-btn{width:100%;background:#fff;color:#000;border:none;padding:13px;border-radius:100px;font-weight:700;font-size:13px;margin-top:14px}
+.gps-btn:disabled{opacity:.6}
+.summary{font-size:13px;margin-top:12px}
+.summary div{display:flex;justify-content:space-between;margin-bottom:8px;opacity:.85}
+.summary div.total{font-size:17px;font-weight:800;opacity:1;border-top:1px dashed rgba(255,255,255,.18);padding-top:10px}
+.pay-btn{position:fixed;left:12px;right:12px;bottom:18px;z-index:30;background:#E4000F;color:#fff;border:none;padding:16px;border-radius:100px;font-weight:800;font-size:15px;box-shadow:0 10px 30px rgba(228,0,15,.45)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .3s}
+</style></head>
+<body>
+
+<div class="top"><a class="back" href="shop.html">← Back to Shop</a><b>Coca-Cola</b><span style="font-size:11px;background:#E4000F;padding:6px 9px;border-radius:100px;font-weight:700">ABUJA</span></div>
+
+<div class="wrap">
+<h2>Checkout</h2><p class="sub">Abuja delivery</p>
+
+<div class="card"><h3>Your Order <span id="orderCount" style="font-size:11px;opacity:.5;font-weight:400"></span></h3><div id="orderItems"></div><div class="summary" id="summaryBox"></div></div>
+
+<!-- WHERE RIDER DEY COME FROM -->
+<div class="card" style="border-color:rgba(228,0,43,.35)">
+<h3>🛵 Rider dey come from</h3>
+<div style="display:flex;gap:12px;align-items:center;margin-top:10px">
+<div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#E4002B,#FF6B35);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🏪</div>
+<div style="flex:1;min-width:0">
+<b style="font-size:13px">Coke Depot — Wuse 2, Abuja</b><br>
+<span id="depotInfo" style="font-size:12px;opacity:.6">Select your Area to see distance</span>
+</div>
+<span id="depotDist" style="font-size:12px;background:#E4002B;padding:6px 10px;border-radius:100px;font-weight:700;white-space:nowrap">— km</span>
+</div>
+<p style="font-size:11px;opacity:.55;margin-top:10px">Your Coke dey chill for ice for Wuse 2 depot. Once you pay, rider go pick am from there come meet you.</p>
+</div>
+
+<div class="card"><h3>1. Your Details</h3>
+<label>Full Name</label>
+<input id="custName" placeholder="Ada Obi" autocomplete="name">
+<div class="row2"><div>
+<label>Phone</label>
+<input id="custPhone" placeholder="0803 123 4567" type="tel" inputmode="numeric" autocomplete="tel">
+</div><div>
+<label>Email</label>
+<input id="custEmail" placeholder="you@gmail.com" type="email" autocomplete="email">
+</div></div>
+</div>
+
+<div class="card"><h3>2. Delivery Location — Abuja</h3>
+<label>Area</label>
+<select id="custArea">
+<option value="">Choose your area</option>
+<option value="Wuse 2">Wuse 2</option>
+<option value="Wuse">Wuse</option>
+<option value="Maitama">Maitama</option>
+<option value="Asokoro">Asokoro</option>
+<option value="Garki">Garki</option>
+<option value="Central Area">Central Area / CBD</option>
+<option value="Jabi">Jabi</option>
+<option value="Utako">Utako</option>
+<option value="Gwarinpa">Gwarinpa</option>
+<option value="Kubwa">Kubwa</option>
+<option value="Lugbe">Lugbe</option>
+<option value="Apo">Apo</option>
+<option value="Durumi">Durumi</option>
+<option value="Karu">Karu</option>
+<option value="Nyanya">Nyanya</option>
+<option value="Life Camp">Life Camp</option>
+<option value="Jahi">Jahi</option>
+<option value="Katampe">Katampe</option>
+</select>
+<label>Full Address / Landmark</label><textarea id="custAddress" rows="2" placeholder="No 12, Aminu Kano Crescent, Wuse 2"></textarea>
+<button class="gps-btn" id="gpsBtn" onclick="useGPS()">📍 Use My Current Location</button>
+<p id="gpsText" style="font-size:11px;opacity:.6;margin-top:8px;text-align:center"></p>
+</div>
+
+</div>
+
+<button class="pay-btn" id="payBtn" onclick="goToPayment()">Continue to Payment → <span id="payBtnTotal"></span></button>
+
+<script>
+// GUARD: Must login first, else go login
+let sess=null;try{sess=JSON.parse(localStorage.getItem('cokeSession')||'null')}catch(e){}
+if(!sess||!sess.name){window.location.href='index.html'}
+
+const PRODUCTS=[
+{id:1,name:'Classic PET',size:'50cl',price:600,img:'coke-50cl.jpg'},
+{id:2,name:'Glass Bottle',size:'35cl',price:500,img:'coke-glass-35cl.jpg'},
+{id:3,name:'Zero Sugar Can',size:'33cl',price:700,img:'coke-zero-33cl.jpg'},
+{id:4,name:'Classic Can',size:'33cl',price:650,img:'coke-can-33cl.jpg'},
+{id:5,name:'Big PET — Family',size:'1.5L',price:1800,img:'coke-150cl.jpg'},
+{id:6,name:'PET Pack x12',size:'12 x 50cl',price:6500,img:'coke-pack-12.jpg'},
+{id:7,name:'Crate Glass x24',size:'24 x 35cl',price:12000,img:'coke-crate-24.jpg'},
+{id:8,name:'Crate Can x24',size:'24 x 33cl',price:14500,img:'coke-crate-can.jpg'},
+];
+let cart={};try{cart=JSON.parse(localStorage.getItem('cokeCart')||'{}')}catch(e){cart={}}
+let userLat=null,userLng=null;
+function fmt(n){return '₦'+n.toLocaleString()}
+function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>{let p=PRODUCTS.find(x=>x.id==Number(id));return s+(p?p.price*q:0)},0)}
+function getTotal(){let s=cartTotal();return s+(s>=10000?0:500)}
+function render(){
+  let items=document.getElementById('orderItems');items.innerHTML='';let count=0;
+  Object.entries(cart).forEach(([id,q])=>{let p=PRODUCTS.find(x=>x.id==Number(id));if(!p)return;count+=q;
+    items.innerHTML+=`<div class="item-row"><img src="${p.img}" onerror="this.src='coke-pour.jpg'"><div class="ii"><b>${p.name}</b><br><span>${p.size} × ${q}</span></div><div class="pr">${fmt(p.price*q)}</div></div>`;
+  });
+  document.getElementById('orderCount').textContent=count+' items';
+  let sub=cartTotal(), del=sub>=10000?0:500, total=sub+del;
+  document.getElementById('summaryBox').innerHTML=`<div><span>Subtotal</span><b>${fmt(sub)}</b></div><div><span>Delivery — Abuja</span><b>${del===0?'FREE':fmt(del)}</b></div><div><span>Ice Pack</span><b>FREE</b></div><div class="total"><span>Total</span><b>${fmt(total)}</b></div>`;
+  document.getElementById('payBtnTotal').textContent=fmt(total);
+  if(!count){document.querySelector('.wrap').innerHTML='<p style="text-align:center;padding:40px 0">Cart empty. <a href="shop.html" style="text-decoration:underline">Go back to Shop</a></p>';document.getElementById('payBtn').style.display='none'}
+}
+// Pre-fill from login
+if(sess){
+  document.getElementById('custName').value=sess.name||'';
+  document.getElementById('custPhone').value=sess.phone||'';
+}
+
+// --- DEPOT / DISTANCE ---
+const ABUJA_COORDS={'Wuse 2':[9.076,7.483],'Wuse':[9.064,7.472],'Maitama':[9.086,7.494],'Asokoro':[9.057,7.535],'Garki':[9.026,7.489],'Central Area':[9.054,7.491],'Jabi':[9.074,7.422],'Utako':[9.062,7.444],'Gwarinpa':[9.101,7.419],'Kubwa':[9.154,7.338],'Lugbe':[9.015,7.372],'Apo':[9.008,7.495],'Durumi':[9.025,7.459],'Karu':[9.023,7.572],'Nyanya':[9.032,7.578],'Life Camp':[9.098,7.424],'Jahi':[9.083,7.435],'Katampe':[9.087,7.445]};
+const DEPOT=[9.076,7.483];
+function haversine(a,b){let R=6371,dLat=(b[0]-a[0])*Math.PI/180,dLng=(b[1]-a[1])*Math.PI/180;let x=Math.sin(dLat/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLng/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+function updateDepotInfo(){
+  let area=document.getElementById('custArea').value;
+  let dest=(userLat&&userLng)?[userLat,userLng]:ABUJA_COORDS[area];
+  if(!dest) return;
+  let d=haversine(DEPOT,dest); let mins=Math.max(5,Math.round(d*2.5));
+  document.getElementById('depotDist').textContent=d.toFixed(1)+' km';
+  document.getElementById('depotInfo').textContent='From Wuse 2 depot to '+(area||'your location')+' • ~'+mins+' mins ride';
+}
+document.getElementById('custArea').addEventListener('change',updateDepotInfo);
+
+// --- VALIDATION: ONLY RED BOX ---
+function cleanPhone(v){return v.replace(/[\s\-\(\)\+]/g,'').replace(/^234/,'0')}
+function mark(el,ok){
+  el.classList.remove('invalid');
+  if(ok) return true;
+  el.classList.add('invalid','shake');setTimeout(()=>el.classList.remove('shake'),320);return false;
+}
+function isName(v){return v.trim().length>=3 && v.trim().includes(' ')}
+function isPhone(v){let p=cleanPhone(v);return p.length===11 && /^(070|071|080|081|090|091)/.test(p) && /^\d+$/.test(p)}
+function isEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())}
+function isArea(v){return v!==''}
+function isAddr(v){return v.trim().length>=10}
+['custName','custPhone','custEmail','custArea','custAddress'].forEach(id=>{
+  let el=document.getElementById(id);
+  el.addEventListener('input',()=>{
+    if(!el.classList.contains('invalid')) return;
+    let v=el.value, ok=false;
+    if(id==='custName') ok=isName(v);
+    if(id==='custPhone') ok=isPhone(v);
+    if(id==='custEmail') ok=isEmail(v);
+    if(id==='custArea') ok=isArea(v);
+    if(id==='custAddress') ok=isAddr(v);
+    if(ok) el.classList.remove('invalid');
+  });
+  el.addEventListener('blur',()=>{
+    if(el.value.trim()!==''){
+      let v=el.value, ok=false;
+      if(id==='custName') ok=isName(v);
+      if(id==='custPhone') ok=isPhone(v);
+      if(id==='custEmail') ok=isEmail(v);
+      if(id==='custArea') ok=isArea(v);
+      if(id==='custAddress') ok=isAddr(v);
+      if(!ok) el.classList.add('invalid'); else el.classList.remove('invalid');
+    }
+  });
+});
+
+// --- GPS: NO MORE HANG, 8s TIMEOUT + AREA FALLBACK ---
+function useGPS(){
+  let btn=document.getElementById('gpsBtn');
+  let ta=document.getElementById('custAddress');
+  let gpsText=document.getElementById('gpsText');
+  btn.textContent='Getting location...'; btn.disabled=true; gpsText.textContent='';
+
+  if(!navigator.geolocation){
+    btn.textContent='📍 Use My Current Location'; btn.disabled=false;
+    gpsText.textContent='GPS no dey for this browser. Pick Area.';
+    return;
+  }
+  let done=false;
+  let timer=setTimeout(()=>{
+    if(done) return; done=true;
+    btn.textContent='📍 GPS no respond — Use Area instead'; btn.disabled=false;
+    gpsText.textContent='GPS hang (file:// dey block am). We use your Area instead.';
+    let area=document.getElementById('custArea').value;
+    if(area){
+      if(!ta.value.includes(area)) ta.value=area+', Abuja — '+ta.value;
+      ta.classList.remove('invalid'); updateDepotInfo();
+    }
+  },8000);
+
+  navigator.geolocation.getCurrentPosition(pos=>{
+    if(done) return; done=true; clearTimeout(timer);
+    userLat=pos.coords.latitude; userLng=pos.coords.longitude;
+    if(!ta.value.includes('GPS')) ta.value='GPS: '+userLat.toFixed(5)+', '+userLng.toFixed(5)+' — '+ta.value;
+    ta.classList.remove('invalid');
+    btn.textContent='📍 Location Locked — Abuja'; btn.disabled=false;
+    gpsText.textContent='Location locked: '+userLat.toFixed(5)+', '+userLng.toFixed(5);
+    updateDepotInfo();
+  },(err)=>{
+    if(done) return; done=true; clearTimeout(timer);
+    btn.disabled=false;
+    if(err.code===1){btn.textContent='📍 Location blocked — Allow am'; gpsText.textContent='You block location. Allow am for Chrome, or pick Area.'}
+    else if(err.code===2){btn.textContent='📍 GPS no available — Use Area'; gpsText.textContent='GPS no available. Pick Area.'}
+    else{btn.textContent='📍 Try Again'; gpsText.textContent='GPS timeout. Try again or pick Area.'}
+    let area=document.getElementById('custArea').value;
+    if(area){ if(!ta.value.includes(area)) ta.value=area+', Abuja — '+ta.value; ta.classList.remove('invalid'); updateDepotInfo(); }
+  },{timeout:7000, maximumAge:60000, enableHighAccuracy:false});
+}
+
+function goToPayment(){
+  let nameEl=document.getElementById('custName');
+  let phoneEl=document.getElementById('custPhone');
+  let emailEl=document.getElementById('custEmail');
+  let areaEl=document.getElementById('custArea');
+  let addrEl=document.getElementById('custAddress');
+  let ok1=mark(nameEl,isName(nameEl.value));
+  let ok2=mark(phoneEl,isPhone(phoneEl.value));
+  let ok3=mark(emailEl,isEmail(emailEl.value));
+  let ok4=mark(areaEl,isArea(areaEl.value));
+  let ok5=mark(addrEl,isAddr(addrEl.value));
+  if(!(ok1&&ok2&&ok3&&ok4&&ok5)){
+    let btn=document.getElementById('payBtn');btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),320);
+    let first=[nameEl,phoneEl,emailEl,areaEl,addrEl].find(e=>e.classList.contains('invalid'));
+    if(first) first.focus();
+    return;
+  }
+  let distEl=document.getElementById('depotDist').textContent;
+  let data={name:nameEl.value.trim(),phone:cleanPhone(phoneEl.value),email:emailEl.value.trim(),area:areaEl.value,address:addrEl.value.trim(),lat:userLat,lng:userLng,total:getTotal(),cart:cart,from:'Coke Depot — Wuse 2, Abuja',distance:distEl,time:Date.now()};
+  localStorage.setItem('cokeCheckout',JSON.stringify(data));
+  window.location.href='payment.html';
+}
+render();
+</script>
+</body></html>
